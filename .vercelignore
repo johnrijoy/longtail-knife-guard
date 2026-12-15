@@ -1,0 +1,12 @@
+# Keep secrets and build output out of Vercel CLI uploads (git-tracked files only matter).
+.env
+.env.*
+!.env.example
+**/*keypair*.json
+keeper/watchlist.json
+target/
+.anchor/
+test-ledger/
+**/node_modules/
+**/.next/
+evidence/local/

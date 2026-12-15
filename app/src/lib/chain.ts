@@ -50,7 +50,14 @@ const pda = (programId: PublicKey, seeds: Buffer[]) => PublicKey.findProgramAddr
  */
 function keyFromEnv(name: string, defaultPath?: string): Keypair | null {
   const json = process.env[`${name}_JSON`];
-  if (json) return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(json)));
+  if (json) {
+    // Never let a parse error echo part of the secret into an API response (Node's JSON errors quote the input).
+    try {
+      return Keypair.fromSecretKey(Uint8Array.from(JSON.parse(json)));
+    } catch {
+      throw new Error(`${name}_JSON is not a valid secret-key array`);
+    }
+  }
   const p = process.env[`${name}_PATH`] ?? defaultPath;
   if (!p) return null;
   const path = resolve(repoRoot(), p);
