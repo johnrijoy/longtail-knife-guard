@@ -1,0 +1,96 @@
+{
+  "name": "Knife Guard backwards replay study",
+  "version": "knife-guard-study-v2",
+  "status": "FROZEN. Amendment of v1, written 2026-12-11 after the v1 collection step and BEFORE any replay outcome (v1 or v2) was computed. sha256 recorded in study/FREEZE.md; the runner refuses to run if it differs.",
+  "amendment": {
+    "amends": "knife-guard-study-v1 (study/protocol-v1.json, unchanged and still reported)",
+    "why": "v1 required pools at least 25 h old. The v1 collection (counts only, no outcomes) found 171 of 200 PumpSwap and 197 of 200 Meteora DAMM v2 listed pools younger than that, leaving 5 eligible pools: too few to measure anything.",
+    "what_changed": [
+      "bids are placed earlier in a pool's life (10 min, 2 h and 6 h after creation)",
+      "the observation window is right-censored at the run time: min(24 h, run time - t_place), and must be at least 2 h",
+      "sample cap raised from 100 to 150 pools per DEX"
+    ],
+    "unchanged": "universe, listing, reserve reconstruction, bid price, fill rule, guard rule and parameters, event lag, rug definition, outcomes and metrics"
+  },
+  "question": "When a dip bid sits on a long-tail Solana pool that gets rugged, how often does the guard refund before the price reaches the bid, how often is it late, and how often does it refund when there was no rug?",
+  "universe": {
+    "network": "solana",
+    "dex_ids": [
+      "pumpswap",
+      "meteora-damm-v2"
+    ],
+    "listing": "GET /onchain/networks/solana/dexes/{dex}/pools?page=1..10 (default sort), fetched once at run time",
+    "min_pool_created_at": "2026-05-01T00:00:00Z",
+    "reason": "liquidity_events only covers these two DEXes, from May 2026"
+  },
+  "sample": {
+    "rule": "From the listing, keep pools created on or after min_pool_created_at and at least 2 h 10 min before the run time whose full liquidity_events history (following meta.next_cursor, at most 10 pages) contains at least one remove event. Sort the kept pools by address (ascending) and take the first 150 per DEX.",
+    "excluded_and_counted": [
+      "created_before_min",
+      "pool_too_new_for_horizon",
+      "events_truncated_at_10_pages",
+      "no_remove_events"
+    ],
+    "bids_per_pool": "Up to 3 simulated bids per pool, at t_place = pool_created_at + 10 min, + 2 h and + 6 h, keeping only bids with an observation window of at least 2 h. Placement times do not depend on outcomes."
+  },
+  "price_data": {
+    "source": "GET /onchain/networks/solana/pools/{pool}/ohlcv/minute?aggregate=1&limit=1000&before_timestamp=... covering [first t_place - 60 min, min(run time, last t_place + 31 h)]",
+    "reference_price": "close of the last candle at or before t_place within 60 minutes; if none, the first candle within 60 minutes after t_place; if none, the bid is excluded as no_price_data"
+  },
+  "reserve_reconstruction": {
+    "rule": "There is no historical reserve series, so reserves are reconstructed backwards from the current reserve: R(t) = reserve_in_usd_now + sum(volume_in_usd of removes after t) - sum(volume_in_usd of adds after t), clamped at 0.",
+    "known_error": "Ignores reserve changes from swaps and price moves between t and now. It sees liquidity removals only, so it under-triggers on pure dump-rugs."
+  },
+  "bid_definition": {
+    "bid_price": "reference_price * 0.80 (a dip bid 20% below the price at placement)",
+    "horizon_hours": "min(24, hours from t_place to the run time); at least 2",
+    "fill_rule": "The bid fills at the start of the first 1-minute candle after t_place whose low <= bid_price. Using the candle start is conservative: it assumes the price touched the bid at the earliest moment of that minute.",
+    "censoring": "A rug or fill after the run time is not seen. Each bid reports its window length."
+  },
+  "guard": {
+    "rule": "Tripped when R(t) < floor_reserve_usd OR R(t) * 10000 < R(t_place) * (10000 - max_drop_bps). Same rule as programs/knife_guard (guard_tripped).",
+    "params": {
+      "floor_reserve_usd": 1000,
+      "max_drop_bps": 5000
+    },
+    "min_reference_reserve_usd": 5000,
+    "evaluated_at": "each liquidity event after t_place (the only times R(t) changes)",
+    "event_lag_seconds": 60,
+    "lag_note": "The guard is assumed to see an event 60 s after its block_timestamp, while the price is seen with no extra lag. This biases the study against the guard.",
+    "refund_wins_if": "guard_time (event time + event_lag_seconds) <= fill_time. In the same keeper poll, refund wins over fill (keeper/src/decide.ts)."
+  },
+  "rug_definition": {
+    "rule": "A rug window starts at a 'remove' event in (t_place, t_place + horizon] when the removes within the following 60 minutes sum to >= 50% of R just before that event, AND the last close at or before (window end + 6h) is <= 50% of the last close before the window.",
+    "note": "The rug label and the guard share the events source, so near-100% recall is partly by construction. The informative numbers are timing (caught_late) and false refunds.",
+    "price_check_note": "The price check uses candles available up to the run time. If no close exists before the window or within the check period, the window is not counted as a rug, and the count of such cases is reported."
+  },
+  "outcomes": {
+    "rug bids": {
+      "caught_early": "guard trips at or before the fill (or the bid never fills): money refunded",
+      "caught_late": "the bid fills before the guard trips: the buyer caught the knife",
+      "missed": "the bid fills and the guard never trips within the horizon",
+      "rug_untouched": "no fill and no trip within the horizon"
+    },
+    "non-rug bids": {
+      "false_refund": "guard trips although no rug window occurred",
+      "clean": "guard never trips"
+    }
+  },
+  "metrics": [
+    "confusion counts for all six outcomes, per DEX and overall",
+    "baseline: rug bids that a plain limit order would have filled (fill within horizon), and how many of those Knife Guard refunded first",
+    "lead time = fill_time - guard_time for caught_early bids that later fill; median and buckets <1 min, 1-5 min, 5-60 min, 1-6 h, >6 h",
+    "false-refund rate = false_refund / non-rug bids",
+    "counts of every exclusion reason",
+    "the v1 replay on its own 5-pool sample, reported alongside"
+  ],
+  "reproducibility": "The collector writes the trimmed inputs (events, candle lows and closes, reserve now) to study/data/replay-input.json.gz with the sha256 of every raw API response, so the runner can be re-run without an API key.",
+  "known_limits": [
+    "liquidity_events is sparse and covers only PumpSwap and Meteora DAMM v2, from May 2026",
+    "reserves are reconstructed from events (see reserve_reconstruction)",
+    "the default listing order of dexes/{dex}/pools is CoinGecko's, not a random sample",
+    "1-minute candles: events and fills within the same minute are ordered by the conservative rule above",
+    "a fill on devnet is recorded at the attested price, not executed against the pool",
+    "observation windows are censored at the run time, so late rugs on young pools are missed by design"
+  ]
+}

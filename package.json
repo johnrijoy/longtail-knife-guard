@@ -1,0 +1,36 @@
+{
+  "name": "knife-guard",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Knife Guard: the dip bid that refunds itself if the pool rugs before it fills (Solana devnet, CoinGecko data).",
+  "license": "MIT",
+  "workspaces": [
+    "shared",
+    "keeper",
+    "study",
+    "app"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w app",
+    "build": "npm run build -w app",
+    "keeper": "npm run start -w keeper",
+    "keeper:once": "npm run once -w keeper",
+    "study": "npm run start -w study",
+    "test": "npm run test -w shared && npm run test -w keeper",
+    "typecheck": "tsc -p shared && tsc -p keeper && tsc -p study && tsc -p tests && tsc -p scripts && tsc -p app",
+    "collect": "npm run collect -w study",
+    "demo": "npm run demo -w keeper",
+    "init:devnet": "tsx scripts/init-devnet.ts",
+    "test:program": "tsx --test tests/knife_guard.test.ts",
+    "keeper:devnet": "npm run start:devnet -w keeper",
+    "devnet": "npm run devnet -w keeper --"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

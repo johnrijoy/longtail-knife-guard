@@ -1,0 +1,7 @@
+{
+  "network": "solana",
+  "pollSeconds": 60,
+  "pools": [
+    "REPLACE_WITH_A_PUMPSWAP_OR_METEORA_DAMM_V2_POOL_ADDRESS"
+  ]
+}

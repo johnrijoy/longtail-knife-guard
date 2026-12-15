@@ -1,0 +1,16 @@
+{
+  "cluster": "devnet",
+  "programId": "93YfAQJ3RfhCrKofsjHNFYZKbp98AytdyYPXHx7bCGNo",
+  "deployWallet": "FVNm2FZQNgF8JA8wQfAgvMwpXQikBdnwVcV7Vw3f8X1G",
+  "usdcMint": "FzcGzSUidaBbFXGE21tEFFD8JNBjsUKbDaydaza5qEeP",
+  "treasury": "ANrSVqrhCYQZyixwqretxQqqjjqwC1wAVKBw5Wtuci4",
+  "keeper": "AR4FSGJfp9bN9AFyKvAaNFDm5yAqhs2N1M1T7Y13D82w",
+  "config": "HS9qrWnWjVh2YnBLRxx1KaVkf2aqJWF5qCgNo3eMLxAF",
+  "initializeTx": "3eM8vswrQg7rWrWninSaPfZ2Nn1LPuzLTxbsVoTq8J2bUzzqS5HF3E29fjvjH6sKnzxeJNpoHVs1PyV44Sf35eRd",
+  "memos": {
+    "v1": "2CdMA4qeNUbGeRk15eLzT7XuYA4U2dYrc6qgGUMek7utbuwYwob4NWze7RmZrcy2eEvWgYgCm1tfGyw8TDziEUJf",
+    "v2": "43gDMBfTLaC6fSNKVZvijVExfvk4F6nBo3mfHb5n67ZeKMbxnxSfSxF8sGUJ8THpAqDacR1QB7Se6A5NoN5mc38k",
+    "v3": "kpiv59ZrTk4hnXZ2RHdaGScRMesKTpXLPyHEwNpr9Gh66xQQHjiTpN5PmtdnxA8gSMWxBrJcbu74fDjofcXcDjP"
+  },
+  "note": "Public devnet addresses only (no keys). Written from .data/devnet.json after npm run init:devnet."
+}

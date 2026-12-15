@@ -1,0 +1,54 @@
+{
+ "protocol": "knife-guard-study-v3",
+ "at": "2026-12-12T02:03:11.098Z",
+ "pools": [
+  {
+   "address": "2EgdCe3CJNSDPPwq6sbkA1XgnayQrc2J2t8hdN3tLRFu",
+   "dex": "pumpswap",
+   "name": "GTA6 Coin / SOL",
+   "createdAt": "2026-12-12T01:08:12Z"
+  },
+  {
+   "address": "HBA2gi3hgQ5EgwrPabGUZVH2oWec8fsvXreHf3qPHqta",
+   "dex": "pumpswap",
+   "name": "Starknet / SOL",
+   "createdAt": "2026-12-12T01:07:39Z"
+  },
+  {
+   "address": "FArdxVs17q8aFMdA6W4fZwwTYQ9Chq6uip1PotFhLj5e",
+   "dex": "pumpswap",
+   "name": "CALYPSO / SOL",
+   "createdAt": "2026-12-12T01:27:22Z"
+  },
+  {
+   "address": "DWq6uzCMLhiJDthsWikNrGqjkcdiSTEaUDB7hBeWkeKE",
+   "dex": "pumpswap",
+   "name": "Glyph / SOL",
+   "createdAt": "2026-12-12T01:09:33Z"
+  },
+  {
+   "address": "BbPnYpcraveyRFL2qaHdhxxxJgfsoKhkBbh1URuZjENy",
+   "dex": "pumpswap",
+   "name": "TINU / SOL",
+   "createdAt": "2026-12-12T01:08:14Z"
+  },
+  {
+   "address": "JAGrnfmjCF8DDGkYqacCrFXGhoMQcg2bQ9bTc5D7Kr2z",
+   "dex": "pumpswap",
+   "name": "Glyph / SOL",
+   "createdAt": "2026-12-12T01:08:26Z"
+  },
+  {
+   "address": "3QjqbKJ9vwh2j1wzBk2SK5kzQ4MuohAq9EGMHoarqc7n",
+   "dex": "meteora-damm-v2",
+   "name": "GLYPH / SOL",
+   "createdAt": "2026-12-12T01:47:34Z"
+  },
+  {
+   "address": "25CYv6hHTTeaesdjQiJqyAB1yYf4jfETJscfEZathxX7",
+   "dex": "meteora-damm-v2",
+   "name": "SMH / SOL",
+   "createdAt": "2026-12-12T01:25:34Z"
+  }
+ ]
+}

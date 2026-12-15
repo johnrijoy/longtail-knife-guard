@@ -1,0 +1,33 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*keypair*.json
+id.json
+
+# deps / builds
+node_modules/
+.next/
+dist/
+build/
+out/
+target/
+.anchor/
+test-ledger/
+__pycache__/
+.venv/
+
+# local runtime state (mock order book, API response cache)
+.data/
+study/data/raw/
+
+# misc
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+*.log
+.vercel/
+.idea/
+.vscode/*
+!.vscode/extensions.json

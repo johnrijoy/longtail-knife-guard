@@ -1,0 +1,50 @@
+{
+  "name": "Knife Guard forward replay study",
+  "version": "knife-guard-study-v3",
+  "status": "FROZEN. Written 2026-12-12 before any v3 data was collected. sha256 recorded in study/FREEZE.md; the collector and runner refuse to run if it differs.",
+  "why_v3": "v1/v2 (the first frozen rule) refunded on 143 of 163 non-rug bids. Those results are reported unchanged. v3 tests a stricter rule on NEW pools only, so the rule cannot have been fitted to the data it is scored on. The thresholds below come from reasoning about how rugs differ from ordinary liquidity moves, not from tuning on v1/v2 outcomes.",
+
+  "question": "Same as v2: how often does the guard refund before the price reaches a dip bid on a rugged pool, how often is it late, and how often does it refund without a rug?",
+
+  "universe": {
+    "network": "solana",
+    "dex_ids": ["pumpswap", "meteora-damm-v2"],
+    "forward_only": "Only pools created at or after 2026-12-12T01:00:00Z (after this freeze). Every v3 bid is placed, and every v3 outcome happens, after the freeze.",
+    "listing": "The union of all listing snapshots taken with `npm run snapshot -w study` between the freeze and the final collection (GET /onchain/networks/solana/dexes/{dex}/pools?page=1..10 each time), plus the listing at the final collection. Snapshots only record pool addresses and creation times; they compute nothing.",
+    "final_collection": "One run of `npm run collect -w study -- --v3` at or after 2026-12-14T06:00:00Z and before 2026-12-15T12:00:00Z. If it is run more than once, the first complete run counts and later runs are reported only as checks."
+  },
+
+  "sample": {
+    "rule": "Same as v2: keep pools in the universe at least 2 h 10 min old at the final collection whose liquidity_events history (following meta.next_cursor, at most 10 pages) has at least one remove event; sort by address; take the first 150 per DEX.",
+    "bids_per_pool": "Same as v2: t_place = pool_created_at + 10 min, + 2 h and + 6 h; observation window min(24 h, run time - t_place), at least 2 h."
+  },
+
+  "price_data": "Same as v2 (1-minute OHLCV, reference price rule unchanged).",
+  "reserve_reconstruction": "Same as v1/v2 (backwards from reserve_in_usd at collection time, using liquidity_events).",
+  "bid_definition": "Same as v2: bid 20% below the reference price; fill at the start of the first 1-minute candle whose low <= bid price.",
+
+  "guard": {
+    "rule": "Tripped when R(t) < floor_reserve_usd, OR when BOTH R(t) * 10000 < R(t_place) * (10000 - max_drop_bps) AND price(t) * 10000 < reference_price * (10000 - min_price_drop_bps).",
+    "params": { "floor_reserve_usd": 1000, "max_drop_bps": 5000, "min_price_drop_bps": 1000 },
+    "reasoning": [
+      "A liquidity provider withdrawing from a pool does not move the price by itself; a rug does, because the remover dumps the tokens or the market follows. Requiring a price drop alongside the reserve drop separates the two.",
+      "min_price_drop_bps (10%) is set to half the 20% bid discount, so that in a gradual slide the guard can still trip before the price reaches the bid, while one-transaction crashes cross both lines in the same poll (refund wins).",
+      "The floor rule is unchanged: a pool under $1,000 of liquidity is dead whatever the price says."
+    ],
+    "price_used": "price(t) = close of the last 1-minute candle starting at or before t.",
+    "evaluated_at": "every liquidity event time + event_lag_seconds, and every candle start, after t_place (the live keeper polls every 60 s, so a price drop after an earlier reserve drop is seen)",
+    "event_lag_seconds": 60,
+    "refund_wins_if": "guard_time <= fill_time (same as v2)",
+    "on_chain": "The same rule is enforced by programs/knife_guard (guard_tripped with min_price_drop_bps; 0 reproduces the first frozen rule)."
+  },
+
+  "rug_definition": "Unchanged from v1/v2, so the numbers are comparable.",
+  "outcomes": "Unchanged from v1/v2.",
+  "metrics": "Unchanged from v2. Also reported: the first frozen rule (v2 guard) on the same v3 sample, as a like-for-like comparison.",
+
+  "known_limits": [
+    "everything listed for v1/v2",
+    "a 2.5-day forward window gives a smaller and younger sample than v2",
+    "the price condition can let a slow rug (liquidity drained over hours with a flat price) through until the floor trips"
+  ]
+}

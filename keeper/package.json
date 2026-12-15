@@ -1,0 +1,20 @@
+{
+  "name": "@kg/keeper",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "once": "tsx src/index.ts --once",
+    "find-pools": "tsx src/find-pools.ts",
+    "test": "tsx --test src/*.test.ts",
+    "demo": "tsx src/demo.ts",
+    "devnet": "tsx src/devnet.ts",
+    "start:devnet": "tsx src/index.ts --devnet",
+    "pool-check": "tsx src/pool-check.ts",
+    "verify-evidence": "tsx src/verify-evidence.ts"
+  },
+  "dependencies": {
+    "@kg/shared": "0.1.0"
+  }
+}

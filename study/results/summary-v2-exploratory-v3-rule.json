@@ -1,0 +1,73 @@
+{
+  "protocol": "knife-guard-study-v2",
+  "label": "EXPLORATORY, POST-HOC: v3 rule on v2 data (the rule was written after seeing these results; not evidence)",
+  "guardMinPriceDropBps": 1000,
+  "protocolSha256": "7c35286b039f05b745a08b2c950928080e8349a119a9a2a180a89a6c6f75fafa",
+  "dataCollectedAt": "2026-12-11T01:30:26.000Z",
+  "collectionCounts": {
+    "pumpswap:listed": 200,
+    "pumpswap:pool_too_new_for_horizon": 7,
+    "pumpswap:no_remove_events": 95,
+    "pumpswap:events_truncated_at_10_pages": 1,
+    "pumpswap:eligible": 97,
+    "pumpswap:sampled": 97,
+    "meteora-damm-v2:listed": 200,
+    "meteora-damm-v2:no_remove_events": 4,
+    "meteora-damm-v2:pool_too_new_for_horizon": 2,
+    "meteora-damm-v2:eligible": 194,
+    "meteora-damm-v2:sampled": 150
+  },
+  "apiCalls": 921,
+  "medianWindowHours": 11.3,
+  "bids": 672,
+  "kept": 220,
+  "excluded": {
+    "reference_reserve_below_min": 207,
+    "no_price_data": 245
+  },
+  "overall": {
+    "caught_early": 26,
+    "caught_late": 31,
+    "missed": 0,
+    "rug_untouched": 0,
+    "false_refund": 125,
+    "clean": 38
+  },
+  "byDex": {
+    "pumpswap": {
+      "caught_early": 8,
+      "caught_late": 21,
+      "missed": 0,
+      "rug_untouched": 0,
+      "false_refund": 77,
+      "clean": 32
+    },
+    "meteora-damm-v2": {
+      "caught_early": 18,
+      "caught_late": 10,
+      "missed": 0,
+      "rug_untouched": 0,
+      "false_refund": 48,
+      "clean": 6
+    }
+  },
+  "rugBids": 57,
+  "nonRugBids": 163,
+  "baseline": {
+    "plainLimitWouldFillIntoRug": 53,
+    "knifeGuardRefundedFirst": 22
+  },
+  "falseRefundRate": 0.7668711656441718,
+  "leadSeconds": {
+    "n": 22,
+    "median": 8647,
+    "buckets": {
+      "<1 min": 3,
+      "1-5 min": 3,
+      "5-60 min": 3,
+      "1-6 h": 10,
+      ">6 h": 3
+    }
+  },
+  "rugPriceCheckUnavailable": 0
+}

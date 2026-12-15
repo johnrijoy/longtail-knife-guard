@@ -1,0 +1,22 @@
+# Runs one keeper pass on the hosted app every 5 minutes (devnet).
+# Does nothing until the repo has the variable KEEPER_TICK_URL
+# (e.g. https://<app>.vercel.app/api/keeper/tick) and the secret CRON_SECRET,
+# the same value as the app's CRON_SECRET env var. No keys live here.
+name: keeper-tick
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  tick:
+    if: ${{ vars.KEEPER_TICK_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: One keeper pass
+        env:
+          URL: ${{ vars.KEEPER_TICK_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          curl -fsS --max-time 120 -H "Authorization: Bearer $CRON_SECRET" "$URL" | head -c 2000

@@ -1,0 +1,780 @@
+{
+ "protocol": "knife-guard-study-v3",
+ "at": "2026-12-12T11:20:07.431Z",
+ "pools": [
+  {
+   "address": "12y22NrWKkEM7evms59xr8VFcBoLu1aqspmtv77DQXv2",
+   "dex": "pumpswap",
+   "name": "BEAT / SOL",
+   "createdAt": "2026-12-12T05:15:17Z"
+  },
+  {
+   "address": "x3XWNByWbgyPm5BzbuXizEzXJptKmzzYQnKFooncAtS",
+   "dex": "pumpswap",
+   "name": "CLAVICULAR / SOL",
+   "createdAt": "2026-12-12T06:26:50Z"
+  },
+  {
+   "address": "31vNW5aHHeN1F7EGEATGPuWcv4xhPMAijhqDE7S2itHj",
+   "dex": "pumpswap",
+   "name": "QOGE / SOL",
+   "createdAt": "2026-12-12T04:39:40Z"
+  },
+  {
+   "address": "4QNPHRToed63LdB5WzM1uBcZvPpsTXKj7wJ3ohgmV9Rb",
+   "dex": "pumpswap",
+   "name": "TOWN / SOL",
+   "createdAt": "2026-12-12T02:09:21Z"
+  },
+  {
+   "address": "8eQQR7raQtM3t62KxPUGRoFGbD45u3YxXN44tAXVUjMH",
+   "dex": "pumpswap",
+   "name": "QPANIC / SOL",
+   "createdAt": "2026-12-12T02:35:23Z"
+  },
+  {
+   "address": "8DDj1ukdNkNcJ3QS4YBRGxfjLqkKGRt94CUVzWnJC6zT",
+   "dex": "pumpswap",
+   "name": "NVIDIA / SOL",
+   "createdAt": "2026-12-12T03:13:56Z"
+  },
+  {
+   "address": "5tNgffifq3QdEHjMhzXvg6WDkwp5ccTMWyPmJPEWwKpA",
+   "dex": "pumpswap",
+   "name": "DOOMPAUSE / SOL",
+   "createdAt": "2026-12-12T02:28:13Z"
+  },
+  {
+   "address": "6zHhr2MGyP3Fv3fjaVci9R7vZRD1brPPxhZvxtLRCsCQ",
+   "dex": "pumpswap",
+   "name": "MM / SOL",
+   "createdAt": "2026-12-12T08:12:09Z"
+  },
+  {
+   "address": "Gzjz3nwVaGAJ913vwrGRNmGn8zaDL3bq26rBLb6mNH75",
+   "dex": "pumpswap",
+   "name": "Calypsius / SOL",
+   "createdAt": "2026-12-12T01:05:23Z"
+  },
+  {
+   "address": "HWVLPRVk5WNrTtyDgEYamXLxrzu3pKrcKdneBWXc7iK4",
+   "dex": "pumpswap",
+   "name": "METH / SOL",
+   "createdAt": "2026-12-12T02:42:13Z"
+  },
+  {
+   "address": "FzbwqPLGCn6Pa49hzaQPzsUoKMHVMjvhxdnhAbbaikQy",
+   "dex": "pumpswap",
+   "name": "BEAT / SOL",
+   "createdAt": "2026-12-12T05:40:45Z"
+  },
+  {
+   "address": "HBA2gi3hgQ5EgwrPabGUZVH2oWec8fsvXreHf3qPHqta",
+   "dex": "pumpswap",
+   "name": "Starknet / SOL",
+   "createdAt": "2026-12-12T01:07:39Z"
+  },
+  {
+   "address": "6AwHDx7x1Zu5TtLcPPpD5Fbf7KaPNxKfJ11tf8vZbYeH",
+   "dex": "pumpswap",
+   "name": "PANIC / SOL",
+   "createdAt": "2026-12-12T03:09:31Z"
+  },
+  {
+   "address": "GNtJkpiQpofZHKFdMN1RcR5gi1jBCuA3fWQnZr28RBCX",
+   "dex": "pumpswap",
+   "name": "MoonPepe / SOL",
+   "createdAt": "2026-12-12T03:32:44Z"
+  },
+  {
+   "address": "5hDQW86UhYkaxjLA3zjvQ8iSsZzYAe2e9yU71RHhmC2Z",
+   "dex": "pumpswap",
+   "name": "QRL / SOL",
+   "createdAt": "2026-12-12T08:34:51Z"
+  },
+  {
+   "address": "FLEozZkusdLDbX6B6mWBvoRkaYSWBXAyBz3AMkb2gr3W",
+   "dex": "pumpswap",
+   "name": "CALYPSO / SOL",
+   "createdAt": "2026-12-12T02:49:41Z"
+  },
+  {
+   "address": "CbZX44qBN83xhhaiGh6DY9WsBbvWhkwVUdLZ2SLABW4G",
+   "dex": "pumpswap",
+   "name": "BEAT / SOL",
+   "createdAt": "2026-12-12T05:33:15Z"
+  },
+  {
+   "address": "2EgdCe3CJNSDPPwq6sbkA1XgnayQrc2J2t8hdN3tLRFu",
+   "dex": "pumpswap",
+   "name": "GTA6 Coin / SOL",
+   "createdAt": "2026-12-12T01:08:12Z"
+  },
+  {
+   "address": "5ybdNPttaJ6WGHY24bMDv4U33FHpQNa1hrZgKaMNm5Wi",
+   "dex": "pumpswap",
+   "name": "ZETA / SOL",
+   "createdAt": "2026-12-12T07:02:32Z"
+  },
+  {
+   "address": "8aSET1SmoM2GB712wej4DbDCZ1A3YCXRnEXYND1ws5o4",
+   "dex": "pumpswap",
+   "name": "Optimus / SOL",
+   "createdAt": "2026-12-12T01:16:06Z"
+  },
+  {
+   "address": "BbPnYpcraveyRFL2qaHdhxxxJgfsoKhkBbh1URuZjENy",
+   "dex": "pumpswap",
+   "name": "TINU / SOL",
+   "createdAt": "2026-12-12T01:08:14Z"
+  },
+  {
+   "address": "9vA8ASg8jrE7RfjYg3D5cvmmVGdb6f7tUYwCNMGtxP5H",
+   "dex": "pumpswap",
+   "name": "NBR / SOL",
+   "createdAt": "2026-12-12T05:12:01Z"
+  },
+  {
+   "address": "CHZXLbWGzkVt4D9g5KwqkYyM4uP6xzXu9fA7PKiC7ujx",
+   "dex": "pumpswap",
+   "name": "HATCAT / SOL",
+   "createdAt": "2026-12-12T01:28:58Z"
+  },
+  {
+   "address": "E2h3FXSVTp2mFaHoNcsuNJzV8YxK2gkAdLGGnAQUsh5z",
+   "dex": "pumpswap",
+   "name": "bnbxrpsola / SOL",
+   "createdAt": "2026-12-12T03:27:00Z"
+  },
+  {
+   "address": "GJvNNfgX1Ym5ZDkUjb9VwqaWvoCVfwbtHbhmZkk4LJC8",
+   "dex": "pumpswap",
+   "name": "CHIP LOCK / SOL",
+   "createdAt": "2026-12-12T02:57:21Z"
+  },
+  {
+   "address": "Cfh6Z5YdtSWobnREkcgDCPczQkr5CYJoQddY81CzDzcV",
+   "dex": "pumpswap",
+   "name": "SirCat / SOL",
+   "createdAt": "2026-12-12T04:49:01Z"
+  },
+  {
+   "address": "8xvDMENRapnP54JWWm8EGSGZ6RRxVwhLi1mztT6aWg6",
+   "dex": "pumpswap",
+   "name": "GOAT / SOL",
+   "createdAt": "2026-12-12T08:43:47Z"
+  },
+  {
+   "address": "7G9X5MDMFgx3s3KCeQ6fbwQJGwJ2Kw2KDCby7bYxYuS6",
+   "dex": "pumpswap",
+   "name": "CALYPSO / SOL",
+   "createdAt": "2026-12-12T01:24:46Z"
+  },
+  {
+   "address": "9Utfcd2banHT8Df1YtXVR1oqgBW1xKpzevrw77AVyqUQ",
+   "dex": "pumpswap",
+   "name": "SirCat / SOL",
+   "createdAt": "2026-12-12T06:41:17Z"
+  },
+  {
+   "address": "58mmDgFs2v5EgQKgDWaV2VKEFnCuRmZSdfj4JzpG1xYC",
+   "dex": "pumpswap",
+   "name": "UOF / SOL",
+   "createdAt": "2026-12-12T02:46:33Z"
+  },
+  {
+   "address": "5Mhw85buDjvTUSrvdhMadvmCjvCDtDc37jG7SsVcrejk",
+   "dex": "pumpswap",
+   "name": "TRUMPMAS / SOL",
+   "createdAt": "2026-12-12T03:39:40Z"
+  },
+  {
+   "address": "4GtPzvcLw3a5bHWNmHAtEfm1aD4tFnpY8bUitsUUM36e",
+   "dex": "pumpswap",
+   "name": "PayAI / SOL",
+   "createdAt": "2026-12-12T07:39:28Z"
+  },
+  {
+   "address": "9ebX29ELeiDDLRL5T1piTtxbnduNs86YgZ5AfKiUCMCe",
+   "dex": "pumpswap",
+   "name": "QRL / SOL",
+   "createdAt": "2026-12-12T05:49:04Z"
+  },
+  {
+   "address": "36xERi5Fi4rHYmcCALbwWYY5NZXW4AhPHZ4aENaLT5uZ",
+   "dex": "pumpswap",
+   "name": "HORSE / SOL",
+   "createdAt": "2026-12-12T03:52:24Z"
+  },
+  {
+   "address": "FArdxVs17q8aFMdA6W4fZwwTYQ9Chq6uip1PotFhLj5e",
+   "dex": "pumpswap",
+   "name": "CALYPSO / SOL",
+   "createdAt": "2026-12-12T01:27:22Z"
+  },
+  {
+   "address": "RjQJpANxg8nG3C29sgquRRVz8xkEvP1ivR5FyUwvww1",
+   "dex": "pumpswap",
+   "name": "BTK / SOL",
+   "createdAt": "2026-12-12T09:30:42Z"
+  },
+  {
+   "address": "7AYmoYPwFSyEhrVmstDdw6t1mLHJgSrnKZx8kmzJhkSV",
+   "dex": "pumpswap",
+   "name": "BEAT / SOL",
+   "createdAt": "2026-12-12T06:17:17Z"
+  },
+  {
+   "address": "97ZeQ1v46xckMp2C1Div3zUD2q5LwWhoypx3nhsYzXG2",
+   "dex": "pumpswap",
+   "name": "PAXG / SOL",
+   "createdAt": "2026-12-12T04:15:08Z"
+  },
+  {
+   "address": "2FmcDS6qbTRs5XmQkSowvEcLac9szbqERzUtkewLjb9K",
+   "dex": "pumpswap",
+   "name": "MM / SOL",
+   "createdAt": "2026-12-12T07:08:02Z"
+  },
+  {
+   "address": "7m6wdEkPFuzN3GUEq2H9jzKirPW8SzqCkjbbC5utq1o4",
+   "dex": "pumpswap",
+   "name": "UOF / SOL",
+   "createdAt": "2026-12-12T05:43:26Z"
+  },
+  {
+   "address": "2BPKALZh4QpyY8FiZaMZ2cVScAUtwfSNsPReSQV7LTnb",
+   "dex": "pumpswap",
+   "name": "AU79 / SOL",
+   "createdAt": "2026-12-12T02:04:59Z"
+  },
+  {
+   "address": "Eys6taizCFR4wdecrjQ4F9MoW1yaXeSz2LTDeXYXWgAQ",
+   "dex": "pumpswap",
+   "name": "TRUMPMAS / SOL",
+   "createdAt": "2026-12-12T02:13:31Z"
+  },
+  {
+   "address": "rc7RFWJUzisPgBY5YGvYCdvKMZHnshPdkSWphynNsGZ",
+   "dex": "pumpswap",
+   "name": "TRUMP / SOL",
+   "createdAt": "2026-12-12T02:48:17Z"
+  },
+  {
+   "address": "6TRa2A6Mv5nyUeExTmzWaEW91ufyydxFZMegs7Ctr5wd",
+   "dex": "pumpswap",
+   "name": "fomo / SOL",
+   "createdAt": "2026-12-12T10:17:47Z"
+  },
+  {
+   "address": "6t9611aNEbMdjJH7ZoNFh5nq3zLh3kxr34YFuAVqjyGp",
+   "dex": "pumpswap",
+   "name": "Starknet / SOL",
+   "createdAt": "2026-12-12T10:44:55Z"
+  },
+  {
+   "address": "3L7cFJQQC1cYwKv7s2JNKbXiVem39rfCadAXvr9qVwAt",
+   "dex": "pumpswap",
+   "name": "CALYPSO / SOL",
+   "createdAt": "2026-12-12T03:48:16Z"
+  },
+  {
+   "address": "J2NetrsHfrJ82L8isU4kEqsSDyjWMwq8dXnNEiapZsXn",
+   "dex": "pumpswap",
+   "name": "BEAT / SOL",
+   "createdAt": "2026-12-12T05:41:30Z"
+  },
+  {
+   "address": "4tTkFWFvSoGSDsF69n5K9JS17oxwvkzUmsYCdppe78qm",
+   "dex": "pumpswap",
+   "name": "CLAVICULAR / SOL",
+   "createdAt": "2026-12-12T01:48:25Z"
+  },
+  {
+   "address": "12KampQ7wUMRn6S6cBXDoQtkbbCax7o1W9UbfAWfrnPp",
+   "dex": "pumpswap",
+   "name": "UOF / SOL",
+   "createdAt": "2026-12-12T03:22:07Z"
+  },
+  {
+   "address": "DWq6uzCMLhiJDthsWikNrGqjkcdiSTEaUDB7hBeWkeKE",
+   "dex": "pumpswap",
+   "name": "Glyph / SOL",
+   "createdAt": "2026-12-12T01:09:33Z"
+  },
+  {
+   "address": "5zA7M7uxrTuUGGhXtFRaMxvKXbFGTmiBsUmguycgK15s",
+   "dex": "pumpswap",
+   "name": "QRL / SOL",
+   "createdAt": "2026-12-12T09:07:26Z"
+  },
+  {
+   "address": "Enf51oiW7FVpzxAir3cBtX7E8hLvREaxsZMkkUBgz86U",
+   "dex": "pumpswap",
+   "name": "ASTRA / SOL",
+   "createdAt": "2026-12-12T04:20:28Z"
+  },
+  {
+   "address": "AYvh3uiCUGTsrhgzBL6gqCRhbmLCpSqsztyc2qo8Xrhk",
+   "dex": "pumpswap",
+   "name": "ADAM / WBTC",
+   "createdAt": "2026-12-12T05:56:05Z"
+  },
+  {
+   "address": "7pNXqyaLgGsoyKNX2h4Fvs1XHekLjTiuZWaFFQGtnLad",
+   "dex": "pumpswap",
+   "name": "CALYPSO / SOL",
+   "createdAt": "2026-12-12T02:10:19Z"
+  },
+  {
+   "address": "5zdhBLdQtrLYUY8m49Gv9ipzoPmNQmzWR8MH2fQZW6Nd",
+   "dex": "pumpswap",
+   "name": "ELON / SOL",
+   "createdAt": "2026-12-12T02:33:34Z"
+  },
+  {
+   "address": "QnvaLQu5YVyFzZALMbX9o6fL6ozMCFy35qcNdg6M7mq",
+   "dex": "pumpswap",
+   "name": "bob / SOL",
+   "createdAt": "2026-12-12T03:45:33Z"
+  },
+  {
+   "address": "9eLKwnJg5ZhVVHSM1r3RYCVk2ooBZ5wFfCbZmWkET4Yt",
+   "dex": "pumpswap",
+   "name": "BEAT / SOL",
+   "createdAt": "2026-12-12T06:19:18Z"
+  },
+  {
+   "address": "JAGrnfmjCF8DDGkYqacCrFXGhoMQcg2bQ9bTc5D7Kr2z",
+   "dex": "pumpswap",
+   "name": "Glyph / SOL",
+   "createdAt": "2026-12-12T01:08:26Z"
+  },
+  {
+   "address": "2drKgCaA216TyGHDqRMLQ9cKmw7q8BEUeUTPyKqhZScJ",
+   "dex": "pumpswap",
+   "name": "TENEO / SOL",
+   "createdAt": "2026-12-12T09:02:07Z"
+  },
+  {
+   "address": "6kdcyvoBYHPjNdNGjiusNf8vukoBBrVT7MDpHDHwFa1p",
+   "dex": "pumpswap",
+   "name": "AMC / SOL",
+   "createdAt": "2026-12-12T07:43:59Z"
+  },
+  {
+   "address": "HmDs6Xhb7mvXjPYb81NzEMYNifc4iLi5jBup9iZExT17",
+   "dex": "pumpswap",
+   "name": "WARRIOR / SOL",
+   "createdAt": "2026-12-12T02:15:09Z"
+  },
+  {
+   "address": "76zHb2PQp8FVkM2eXG3Yhf7A2XBFhYK8CG4myUDeqFsK",
+   "dex": "pumpswap",
+   "name": "Buttcoin / SOL",
+   "createdAt": "2026-12-12T04:38:56Z"
+  },
+  {
+   "address": "4sGBBHt6r6nChQys93K4Xr95dTLJTNyf3rZhTM5vbdo7",
+   "dex": "meteora-damm-v2",
+   "name": "Gravity / SOL",
+   "createdAt": "2026-12-12T06:38:56Z"
+  },
+  {
+   "address": "Hfw5M2Vd2AwMoQWMtgTdXbR8pafck5oCg8VY4Ar7mk7K",
+   "dex": "meteora-damm-v2",
+   "name": "2026 / SOL",
+   "createdAt": "2026-12-12T07:47:23Z"
+  },
+  {
+   "address": "A2jTF7RYzja2woAZ5Pqesu2cKWuHo2L3MbadE178LW6y",
+   "dex": "meteora-damm-v2",
+   "name": "Wow / SOL",
+   "createdAt": "2026-12-12T10:53:23Z"
+  },
+  {
+   "address": "6rJH5LXHu67DPvs3k7d1JR7hXa7JKtC522qExeAZo3rR",
+   "dex": "meteora-damm-v2",
+   "name": "COK / SOL",
+   "createdAt": "2026-12-12T03:54:40Z"
+  },
+  {
+   "address": "EdatvWL3QkktGm4qEGNXDsKrJRMmSrsxs1oKyhicC76i",
+   "dex": "meteora-damm-v2",
+   "name": "2026 / SOL",
+   "createdAt": "2026-12-12T07:55:05Z"
+  },
+  {
+   "address": "66oEYigTfVXaqeREGDLEMokqbNx5eaKvsgX8ssWrRDMh",
+   "dex": "meteora-damm-v2",
+   "name": "FART / SOL",
+   "createdAt": "2026-12-12T07:15:02Z"
+  },
+  {
+   "address": "76fFeKLJCa42EiqCrbJGDms3RDesnpqXBkjPzri6fSiC",
+   "dex": "meteora-damm-v2",
+   "name": "Pedo / SOL",
+   "createdAt": "2026-12-12T03:42:18Z"
+  },
+  {
+   "address": "vXARcpVd5D4H1M6c7LhXSebdQiUiAehnftD7wcBpoKE",
+   "dex": "meteora-damm-v2",
+   "name": "BURN / SOL",
+   "createdAt": "2026-12-12T06:44:42Z"
+  },
+  {
+   "address": "2DyS5VsSosYCd1knjPMMBrjjLa1QFyahkeKoZaStD5MU",
+   "dex": "meteora-damm-v2",
+   "name": "PUMPCAT / SOL",
+   "createdAt": "2026-12-12T04:18:09Z"
+  },
+  {
+   "address": "HCgsV8pXfd35XZZtE1wgLoj4w7xriehLiRgCSp3x9HbZ",
+   "dex": "meteora-damm-v2",
+   "name": "SNOWBALL / SOL",
+   "createdAt": "2026-12-12T07:17:55Z"
+  },
+  {
+   "address": "FkvYiRNcxr49Smof4wfsFspSQJ2UJwDtbLDvNdusonp5",
+   "dex": "meteora-damm-v2",
+   "name": "Wow / SOL",
+   "createdAt": "2026-12-12T10:35:34Z"
+  },
+  {
+   "address": "GHsZTUsYRhgpiX7yHMJq5wmXRpQgrQHbZvSnUZm5L8ZF",
+   "dex": "meteora-damm-v2",
+   "name": "YANG / SOL",
+   "createdAt": "2026-12-12T07:01:03Z"
+  },
+  {
+   "address": "8rY7WTpnpXKFbu16wv41aQDbHV6BEtgirYgdQBprXapb",
+   "dex": "meteora-damm-v2",
+   "name": "MANSNAIL / SOL",
+   "createdAt": "2026-12-12T02:58:27Z"
+  },
+  {
+   "address": "HGqpa1YjwLwZH12fjmFmnJNXTmqDjV6rSKSxnmd87M57",
+   "dex": "meteora-damm-v2",
+   "name": "BROK / SOL",
+   "createdAt": "2026-12-12T08:16:31Z"
+  },
+  {
+   "address": "3kmi4eBhb431sFpM8xseKJHWCEirvsWLvg5qhDRG6cd3",
+   "dex": "meteora-damm-v2",
+   "name": "snowball / SOL",
+   "createdAt": "2026-12-12T08:58:26Z"
+  },
+  {
+   "address": "7Gb8UQds9zofcu1F17G1zz91hqMh6BCGgkrTbSWxz1eW",
+   "dex": "meteora-damm-v2",
+   "name": "ADAM / SOL",
+   "createdAt": "2026-12-12T05:56:51Z"
+  },
+  {
+   "address": "7BcR6eftyXYdG6GsixUjRPs5ytgriS9Xy4Lfg7GwwQmB",
+   "dex": "meteora-damm-v2",
+   "name": "Tuzki / SOL",
+   "createdAt": "2026-12-12T07:04:03Z"
+  },
+  {
+   "address": "CyVCCAcj9h9HdM29qz35neiJY6oEHq5TJB5QALZ9762t",
+   "dex": "meteora-damm-v2",
+   "name": "doge64 / SOL",
+   "createdAt": "2026-12-12T03:14:21Z"
+  },
+  {
+   "address": "k9WkjAnMC1Q7bm32be5gJvffFFzyvcVUoD8cNP58s7y",
+   "dex": "meteora-damm-v2",
+   "name": "PEPE / BEAT",
+   "createdAt": "2026-12-12T05:24:57Z"
+  },
+  {
+   "address": "DoG9YHyGyJarX145ZsHnQ9XqUzS5DEMu3aJBV94iRakY",
+   "dex": "meteora-damm-v2",
+   "name": "SOMETHING / SOL",
+   "createdAt": "2026-12-12T02:38:01Z"
+  },
+  {
+   "address": "DCB4Lk9f64AAFrpdYEwv1EnFi4tW1C6A7NuQSEhjrQZr",
+   "dex": "meteora-damm-v2",
+   "name": "MM / SOL",
+   "createdAt": "2026-12-12T07:33:32Z"
+  },
+  {
+   "address": "2RrTJEss29vXmUWare1Xd8xGB5khDCfCktyHPXe6AWE6",
+   "dex": "meteora-damm-v2",
+   "name": "0tx / SOL",
+   "createdAt": "2026-12-12T04:23:21Z"
+  },
+  {
+   "address": "61UZdnKb1M3Ae4irfG3dr2FZ7tHs8z7FsoC179MVxAkC",
+   "dex": "meteora-damm-v2",
+   "name": "ghosti / SOL",
+   "createdAt": "2026-12-12T08:56:25Z"
+  },
+  {
+   "address": "FBkXZSXAY4g1GpqfsmNh6iBSV8D6dB2Ptir8uhitz4Hr",
+   "dex": "meteora-damm-v2",
+   "name": "丁未 / SOL",
+   "createdAt": "2026-12-12T08:34:03Z"
+  },
+  {
+   "address": "2yDtdHanLPc1MJfX5ynV69SNrTWesrWnxEE1hY2fxeKm",
+   "dex": "meteora-damm-v2",
+   "name": "MM / SOL",
+   "createdAt": "2026-12-12T07:46:46Z"
+  },
+  {
+   "address": "4RhKJWnA5iC7x8WeWqL9k3fySY6Hjn7H7xPxW1VV6v7j",
+   "dex": "meteora-damm-v2",
+   "name": "老板 / SOL",
+   "createdAt": "2026-12-12T10:15:12Z"
+  },
+  {
+   "address": "E65nzx5fFRFWHcRLK9vhKCLFnk9YVBjHaqhprAtdaz1X",
+   "dex": "meteora-damm-v2",
+   "name": "BROK / SOL",
+   "createdAt": "2026-12-12T08:15:11Z"
+  },
+  {
+   "address": "8PRDtciVuv7Z8sTsbB8rQFGJdw9UCphebQGQX14iFSNr",
+   "dex": "meteora-damm-v2",
+   "name": "SCAT / SOL",
+   "createdAt": "2026-12-12T06:29:44Z"
+  },
+  {
+   "address": "3D6pgKgY8ENM2c7zont5b9Ehmz6fEj5HVzgPd3LSWRs7",
+   "dex": "meteora-damm-v2",
+   "name": "SNOWBALL / SOL",
+   "createdAt": "2026-12-12T07:13:13Z"
+  },
+  {
+   "address": "4g21URVey7KHgnrrjBdebUxLuWUeSh2tzTnCW9A7QtXy",
+   "dex": "meteora-damm-v2",
+   "name": "MM / SOL",
+   "createdAt": "2026-12-12T07:49:18Z"
+  },
+  {
+   "address": "DJ6Dpo1Cufpqc8UUMMgyAnTSHVN6v7hMB6cUbrpZh8Ux",
+   "dex": "meteora-damm-v2",
+   "name": "GRAVITY / SOL",
+   "createdAt": "2026-12-12T06:44:29Z"
+  },
+  {
+   "address": "Bqn9F6Md5WuCFZRGxqcKheGmLcowcJc3oNXaLwT3KUGs",
+   "dex": "meteora-damm-v2",
+   "name": "ezra / SOL",
+   "createdAt": "2026-12-12T08:33:08Z"
+  },
+  {
+   "address": "2h8JL7pg8BNdisgxgm8ntajdurXYpUp2c9C6v9DeNCpM",
+   "dex": "meteora-damm-v2",
+   "name": "EZRA / SOL",
+   "createdAt": "2026-12-12T07:38:03Z"
+  },
+  {
+   "address": "2mjeGVdMiokgJy1BZCtG92JCMQSGdNRAxDL9S2PsmQbv",
+   "dex": "meteora-damm-v2",
+   "name": "Wow / SOL",
+   "createdAt": "2026-12-12T10:57:30Z"
+  },
+  {
+   "address": "dVQBDoSAt9Nt7scCfZGfwzBfqUKkJthuk2hoQckM3rz",
+   "dex": "meteora-damm-v2",
+   "name": "POINTLESS / SOL",
+   "createdAt": "2026-12-12T10:31:39Z"
+  },
+  {
+   "address": "5mQuoezP29FxyatnJtHrAqYwy5kDPedF56pGxsA7c3MU",
+   "dex": "meteora-damm-v2",
+   "name": "ADAM / SOL",
+   "createdAt": "2026-12-12T06:07:33Z"
+  },
+  {
+   "address": "AGgVFrFkdaFmcQcBRA96BPfSuYL4WdqHsGSe7H9mmFZ9",
+   "dex": "meteora-damm-v2",
+   "name": "stranger / SOL",
+   "createdAt": "2026-12-12T06:12:04Z"
+  },
+  {
+   "address": "6WYYRvhPFnVcmDxWrVG2nJnJYquGbajJmkewJSuwEmDu",
+   "dex": "meteora-damm-v2",
+   "name": "LIFT / SOL",
+   "createdAt": "2026-12-12T03:41:35Z"
+  },
+  {
+   "address": "HWVE55t4r2oFwto8XV8ErvDuv9aYhxWwf1NKUnDhZyJ6",
+   "dex": "meteora-damm-v2",
+   "name": "Pablo / SOL",
+   "createdAt": "2026-12-12T05:43:33Z"
+  },
+  {
+   "address": "5cKVKSajp9Yb5A5F726KBL5nfwmGiLvJMkNGwo6pmH9T",
+   "dex": "meteora-damm-v2",
+   "name": "QATS / SOL",
+   "createdAt": "2026-12-12T06:13:09Z"
+  },
+  {
+   "address": "H7bBdX7m3KK4FWhijfNDpTRgK5wguMvKUsdb8chUK1mV",
+   "dex": "meteora-damm-v2",
+   "name": "金羊 / SOL",
+   "createdAt": "2026-12-12T10:51:16Z"
+  },
+  {
+   "address": "ARLpBGAWUk4YfJLHVCsQow4sBJEkpUa6sm3zmJCHZ8Zr",
+   "dex": "meteora-damm-v2",
+   "name": "GOAT / SOL",
+   "createdAt": "2026-12-12T08:46:47Z"
+  },
+  {
+   "address": "2g6jHhMKZpVqUwLTS8tDk5L5aaD4URcggztqUVziRNFh",
+   "dex": "meteora-damm-v2",
+   "name": "BTK / SOL",
+   "createdAt": "2026-12-12T09:15:49Z"
+  },
+  {
+   "address": "EBtoL5Asg7HkaLHBqXD1mKtp1D1CFLB6o8iGXarfoh97",
+   "dex": "meteora-damm-v2",
+   "name": "SNOWBALL / SOL",
+   "createdAt": "2026-12-12T07:18:52Z"
+  },
+  {
+   "address": "Dz7cXLPQPrM3JzG2TaDjVqaWimsZ5oAHVnN2mJaVwEoU",
+   "dex": "meteora-damm-v2",
+   "name": "BEAT / SOL",
+   "createdAt": "2026-12-12T05:19:26Z"
+  },
+  {
+   "address": "3gWYhHyvSPQnnbk5Ta7FxfvhRN5cvGFEUf22x8d3Ftk1",
+   "dex": "meteora-damm-v2",
+   "name": "GOAT / SOL",
+   "createdAt": "2026-12-12T08:41:48Z"
+  },
+  {
+   "address": "B1KJK5Tv27uP2nA35yuHLvR9cW2ttMnMvFicN2mNRqtF",
+   "dex": "meteora-damm-v2",
+   "name": "SESAME / SOL",
+   "createdAt": "2026-12-12T04:06:03Z"
+  },
+  {
+   "address": "6miiNbyvE5h3NSnkDreGKeS9YnQpMGurYyy4amo9LWHx",
+   "dex": "meteora-damm-v2",
+   "name": "XAI / SOL",
+   "createdAt": "2026-12-12T10:32:52Z"
+  },
+  {
+   "address": "5wK1uBh96QMMYg8dcBKeQGsiYbGdHhnMtwxy8qS2gZMh",
+   "dex": "meteora-damm-v2",
+   "name": "HEARTBEAT / SOL",
+   "createdAt": "2026-12-12T09:48:21Z"
+  },
+  {
+   "address": "AieQaNEFYCqiBMhHYfFitu1iXXxiDw5NhtMN5xEGKXFb",
+   "dex": "meteora-damm-v2",
+   "name": "Wow / SOL",
+   "createdAt": "2026-12-12T10:19:35Z"
+  },
+  {
+   "address": "3b1y7d4jv4Z1piN3bWP3uk7KrQMHPeWSPNcnypPHTEtc",
+   "dex": "meteora-damm-v2",
+   "name": "LEVEL / SOL",
+   "createdAt": "2026-12-12T10:39:54Z"
+  },
+  {
+   "address": "CgtN9sWttJJcowhGPkhwZS2SDCWVxq57AS5Xx9iWyYCz",
+   "dex": "meteora-damm-v2",
+   "name": "BROK / SOL",
+   "createdAt": "2026-12-12T08:09:50Z"
+  },
+  {
+   "address": "DWVHJPt13XQNTgHkV7Bw2MyPHoiozpj8oaDSWYtmmBJD",
+   "dex": "meteora-damm-v2",
+   "name": "BEAT / SOL",
+   "createdAt": "2026-12-12T06:28:37Z"
+  },
+  {
+   "address": "4j8wtKkZZMTwYZBoerPz6jbJz77AEGG4UfWznRr2L9xi",
+   "dex": "meteora-damm-v2",
+   "name": "Punch / SOL",
+   "createdAt": "2026-12-12T09:59:21Z"
+  },
+  {
+   "address": "DDt581cxpuZrg9YN728DtpCFu9QH6FRFWGFJbLV5K5zf",
+   "dex": "meteora-damm-v2",
+   "name": "BEAT / SOL",
+   "createdAt": "2026-12-12T05:32:18Z"
+  },
+  {
+   "address": "HXUVbk1BsJAWtL476KtVhDtjbC8X9HsQbsZF5y5f4MmY",
+   "dex": "meteora-damm-v2",
+   "name": "BEAT / SOL",
+   "createdAt": "2026-12-12T06:19:54Z"
+  },
+  {
+   "address": "BGyR8WBsvRc2oUCekYs42TE8SnW1cWSB1xvVNi1a6uAp",
+   "dex": "meteora-damm-v2",
+   "name": "我羊你啊 / SOL",
+   "createdAt": "2026-12-12T09:28:44Z"
+  },
+  {
+   "address": "59fXK6zcjEdkQYcC57S4xMMQ6A2LrzvDRHtFKh17Q48S",
+   "dex": "meteora-damm-v2",
+   "name": "BTK / SOL",
+   "createdAt": "2026-12-12T09:11:36Z"
+  },
+  {
+   "address": "3QjqbKJ9vwh2j1wzBk2SK5kzQ4MuohAq9EGMHoarqc7n",
+   "dex": "meteora-damm-v2",
+   "name": "GLYPH / SOL",
+   "createdAt": "2026-12-12T01:47:34Z"
+  },
+  {
+   "address": "3hJZ7CmTAkFcr7H3QaCyy6tMNqGWUFQwnGRQ3yyn69u5",
+   "dex": "meteora-damm-v2",
+   "name": "Papita / SOL",
+   "createdAt": "2026-12-12T09:37:26Z"
+  },
+  {
+   "address": "F3i9rQcgFgmyNWAzq7ZrqHhdJ8HVXVLQafLPcuBJC2ko",
+   "dex": "meteora-damm-v2",
+   "name": "SheepCZ / SOL",
+   "createdAt": "2026-12-12T11:03:18Z"
+  },
+  {
+   "address": "25CYv6hHTTeaesdjQiJqyAB1yYf4jfETJscfEZathxX7",
+   "dex": "meteora-damm-v2",
+   "name": "SMH / SOL",
+   "createdAt": "2026-12-12T01:25:34Z"
+  },
+  {
+   "address": "8frCVaYcDim66MX6d8Fe6vLfjatq2wBc8xzp1hnfoS5d",
+   "dex": "meteora-damm-v2",
+   "name": "MLM / SOL",
+   "createdAt": "2026-12-12T06:04:04Z"
+  },
+  {
+   "address": "EnYjnm8i45jG4xGiLSY6MoiQyQSgQ6mZZFEoPP5YrEGH",
+   "dex": "meteora-damm-v2",
+   "name": "BROK / SOL",
+   "createdAt": "2026-12-12T08:13:09Z"
+  },
+  {
+   "address": "9HimZU5vXhkpP4t7vqS6ELzKFqcSS9Nf9RY6ajLYkF8G",
+   "dex": "meteora-damm-v2",
+   "name": "GOAT / SOL",
+   "createdAt": "2026-12-12T08:45:25Z"
+  },
+  {
+   "address": "xQQUzDJLMHQXSsL3izeWRA2A7X1LymLCn7TM2uYqrVT",
+   "dex": "meteora-damm-v2",
+   "name": "Xi / SOL",
+   "createdAt": "2026-12-12T06:46:48Z"
+  },
+  {
+   "address": "Bg6taXP56aFw4fE7zCGq4RaDEUAqLVSnpKYjhPHGrzAw",
+   "dex": "meteora-damm-v2",
+   "name": "Cyber / SOL",
+   "createdAt": "2026-12-12T05:11:25Z"
+  }
+ ]
+}
