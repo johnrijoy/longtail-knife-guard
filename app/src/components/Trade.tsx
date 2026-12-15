@@ -177,7 +177,7 @@ export default function Trade() {
             <button onClick={place} disabled={busy || !pool.guardable || usdcMicro < form.usdc * 1e6}>Place guarded bid</button>
             <span className="small muted">
               {usdcMicro < form.usdc * 1e6 ? "Get test USDC first (step 0). " : ""}
-              {form.minPriceDropPct > 0 ? "Rule v3 (default): a liquidity pull counts only if the price falls too." : "First frozen rule: reserve drop alone (refunded 88% of non-rug bids in the study)."}{" "}
+              {form.minPriceDropPct > 0 ? "Rule v3 (default): a liquidity pull counts only if the price falls too." : "First frozen rule: reserve drop alone (lost 24 of 61 good fills in the study)."}{" "}
               <button className="link" onClick={() => setForm({ ...form, minPriceDropPct: form.minPriceDropPct > 0 ? 0 : 10 })}>
                 {form.minPriceDropPct > 0 ? "use the first frozen rule" : "back to v3"}
               </button>
