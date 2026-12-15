@@ -2,7 +2,7 @@
 
 > The dip bid that refunds itself if the pool rugs before it fills.
 
-**Track:** Trading & Financial Markets · **Hackathon:** Long Tail (CoinGecko × Superteam, Solana) · **Live demo:** _TBD_ · **Demo video:** _TBD_
+**Track:** Trading & Financial Markets · **Hackathon:** Long Tail (CoinGecko × Superteam, Solana) · **Live demo:** https://longtail-knife-guard.vercel.app · **Demo video:** _TBD_
 
 ## What it does
 Every rug checker checks once. Knife Guard keeps checking until your order fills, and refunds it on-chain if the pool rugs first.
