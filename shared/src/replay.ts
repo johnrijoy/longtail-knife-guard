@@ -215,6 +215,12 @@ export function summarize(results: ReplayResult[]) {
     nonRugBids: nonRugs.length,
     baseline: { plainLimitWouldFillIntoRug: plainWouldFill.length, knifeGuardRefundedFirst: guardedFirst.length },
     falseRefundRate: nonRugs.length ? nonRugs.filter((r) => r.outcome === "false_refund").length / nonRugs.length : null,
+    // The real cost of a false alarm: non-rug bids a plain limit order would have filled (a good dip buy)
+    // that the guard refunded first. Most false refunds hit bids that would never have filled anyway.
+    goodFills: {
+      wouldFill: nonRugs.filter((r) => r.fillTime !== null).length,
+      lost: nonRugs.filter((r) => r.fillTime !== null && r.guardTime !== null && r.guardTime <= r.fillTime).length,
+    },
     leadSeconds: { n: leads.length, median: leads.length ? leads[Math.floor(leads.length / 2)] : null, buckets },
     rugPriceCheckUnavailable: kept.filter((r) => r.rugPriceCheckUnavailable).length,
   };

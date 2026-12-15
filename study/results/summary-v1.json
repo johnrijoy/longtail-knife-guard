@@ -57,6 +57,10 @@
     "knifeGuardRefundedFirst": 0
   },
   "falseRefundRate": 0,
+  "goodFills": {
+    "wouldFill": 5,
+    "lost": 0
+  },
   "leadSeconds": {
     "n": 0,
     "median": null,

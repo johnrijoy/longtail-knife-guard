@@ -66,7 +66,7 @@ export default function Replay() {
             <ResultsTable s={data.v3} />
             {data.v3FirstRule && (
               <p className="small">
-                Same pools, first frozen rule: false-refund rate {pctRate(data.v3FirstRule.falseRefundRate)}, refunded first in{" "}
+                Same pools, first frozen rule: {lost(data.v3FirstRule)} good fills lost, refunded first in{" "}
                 {data.v3FirstRule.baseline.knifeGuardRefundedFirst} / {data.v3FirstRule.baseline.plainLimitWouldFillIntoRug} rugs.
               </p>
             )}
@@ -84,12 +84,13 @@ export default function Replay() {
         <h2>First frozen rule (v1/v2): reserve drop alone</h2>
         <div className="grid3">
           <Stat big={`${s.baseline.knifeGuardRefundedFirst} / ${s.baseline.plainLimitWouldFillIntoRug}`} label="rugs a plain limit order would have filled into, that Knife Guard refunded first" />
-          <Stat big={s.falseRefundRate === null ? "n/a" : `${(100 * s.falseRefundRate).toFixed(1)}%`} label={`false-refund rate (${s.nonRugBids} non-rug bids)`} />
+          <Stat big={lost(s)} label="good fills lost: non-rug bids a plain limit order would have filled, refunded first" />
           <Stat big={s.leadSeconds.median === null ? "n/a" : fmtDur(s.leadSeconds.median)} label={`median lead time before the fill (n=${s.leadSeconds.n})`} />
         </div>
         <OutcomeTable s={s} />
         <p className="small warn">
-          The headline problem: this rule refunded on {s.overall.false_refund} of {s.nonRugBids} bids where no rug followed. The money comes back, but the dip is never bought.
+          The headline problem: this rule refunded {lost(s)} bids that would have filled with no rug following. The money comes back, but that dip is never bought.
+          (It tripped on {s.overall.false_refund} of {s.nonRugBids} non-rug bids in all, but most of those would never have filled anyway.)
           That is why the default rule changed (v3, above), and why we report it rather than hide it.
         </p>
         <p className="small muted">
@@ -106,7 +107,7 @@ export default function Replay() {
           <h2>Exploratory only: the v3 rule on the v2 data</h2>
           <p className="small muted">
             Post-hoc: v3 was written after these results were seen, so this is <b>not evidence</b>. It is shown only to set expectations.
-            False-refund rate {pctRate(data.exploratory.falseRefundRate)} (vs {pctRate(s.falseRefundRate)}); refunded first in{" "}
+            Good fills lost {lost(data.exploratory)} (vs {lost(s)}); refunded first in{" "}
             {data.exploratory.baseline.knifeGuardRefundedFirst} / {data.exploratory.baseline.plainLimitWouldFillIntoRug} rugs. Young memecoin pools often fall
             10% or more anyway, so the price condition removes only part of the false alarms.
           </p>
@@ -127,6 +128,7 @@ export default function Replay() {
   );
 }
 
+const lost = (s: Summary) => (s?.goodFills ? `${s.goodFills.lost} / ${s.goodFills.wouldFill}` : "n/a");
 const pctRate = (x: number | null) => (x === null || x === undefined ? "n/a" : `${(100 * x).toFixed(1)}%`);
 
 function OutcomeTable({ s }: { s: Summary }) {
@@ -147,7 +149,7 @@ function ResultsTable({ s }: { s: Summary }) {
     <>
       <div className="grid3">
         <Stat big={`${s.baseline.knifeGuardRefundedFirst} / ${s.baseline.plainLimitWouldFillIntoRug}`} label="rugs refunded before a plain limit order would have filled" />
-        <Stat big={pctRate(s.falseRefundRate)} label={`false-refund rate (${s.nonRugBids} non-rug bids)`} />
+        <Stat big={lost(s)} label={`good fills lost (non-rug bids that would have filled; guard tripped on ${pctRate(s.falseRefundRate)} of all ${s.nonRugBids} non-rug bids)`} />
         <Stat big={s.leadSeconds.median === null ? "n/a" : fmtDur(s.leadSeconds.median)} label={`median lead time (n=${s.leadSeconds.n})`} />
       </div>
       <OutcomeTable s={s} />

@@ -134,3 +134,16 @@
 - **Checks:** 29 shared and 3 keeper tests pass, the typecheck is clean, and the Next build compiles (the anchor default-import warnings are known).
 - **Blocked on the user:** commit and push, the dedicated faucet key, and refunds from `liquidity_events`.
 
+
+## 2026-12-15: hosting prep and copy fix
+- **Done:**
+  - Dedicated devnet faucet key `2Rq2CZ…7NmH` created (git-ignored). It holds the test-USDC mint authority and has 0.5 devnet SOL (tx `3GohNz…mB4h`).
+  - The local `.env` now uses it.
+  - Added the "good fills lost" metric (v3: 14 of 57) to the study summary, README and replay page, replacing the "85% false refunds" headline.
+  - HOSTING.md now has click-by-click Vercel steps and the env var table. The video script has the final v3 numbers.
+  - Checks: tsc, 29 shared tests and `next build` pass.
+- **Blocked:** a Vercel login (the user's own).
+- **Next:**
+  - The user deploys on Vercel and sets `KEEPER_TICK_URL` and `CRON_SECRET` on GitHub.
+  - Stop the local keeper once the hosted one runs.
+  - Record the video at about 19:00 UTC, then submit.

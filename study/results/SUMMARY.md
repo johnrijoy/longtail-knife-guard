@@ -21,7 +21,9 @@ Rug bids: 44. Non-rug bids: 273.
 
 **Baseline:** a plain limit order would have filled into 40 rugs. Knife Guard refunded first in 11 of them (28%).
 
-**False-refund rate:** 85.0% of non-rug bids.
+**Good fills lost:** 14 of 57 non-rug bids that a plain limit order would have filled were refunded first (the real cost of a false alarm).
+
+**Guard trips on non-rug pools:** 85.0% of non-rug bids, but most of those bids would never have filled anyway.
 
 **Lead time** (fill minus refund, for caught_early bids that later filled): n=11, median 48.2 min.
 
@@ -51,7 +53,9 @@ Rug bids: 44. Non-rug bids: 273.
 
 **Baseline:** a plain limit order would have filled into 40 rugs. Knife Guard refunded first in 11 of them (28%).
 
-**False-refund rate:** 89.0% of non-rug bids.
+**Good fills lost:** 14 of 57 non-rug bids that a plain limit order would have filled were refunded first (the real cost of a false alarm).
+
+**Guard trips on non-rug pools:** 89.0% of non-rug bids, but most of those bids would never have filled anyway.
 
 **Lead time** (fill minus refund, for caught_early bids that later filled): n=11, median 48.2 min.
 
@@ -81,7 +85,9 @@ Rug bids: 57. Non-rug bids: 163.
 
 **Baseline:** a plain limit order would have filled into 53 rugs. Knife Guard refunded first in 22 of them (42%).
 
-**False-refund rate:** 87.7% of non-rug bids.
+**Good fills lost:** 24 of 61 non-rug bids that a plain limit order would have filled were refunded first (the real cost of a false alarm).
+
+**Guard trips on non-rug pools:** 87.7% of non-rug bids, but most of those bids would never have filled anyway.
 
 **Lead time** (fill minus refund, for caught_early bids that later filled): n=22, median 144.1 min.
 
@@ -111,7 +117,9 @@ Rug bids: 0. Non-rug bids: 7.
 
 **Baseline:** a plain limit order would have filled into 0 rugs. Knife Guard refunded first in 0 of them (n/a).
 
-**False-refund rate:** 0.0% of non-rug bids.
+**Good fills lost:** 0 of 5 non-rug bids that a plain limit order would have filled were refunded first (the real cost of a false alarm).
+
+**Guard trips on non-rug pools:** 0.0% of non-rug bids, but most of those bids would never have filled anyway.
 
 **Lead time** (fill minus refund, for caught_early bids that later filled): n=0, median n/a.
 
@@ -141,7 +149,9 @@ Rug bids: 57. Non-rug bids: 163.
 
 **Baseline:** a plain limit order would have filled into 53 rugs. Knife Guard refunded first in 22 of them (42%).
 
-**False-refund rate:** 76.7% of non-rug bids.
+**Good fills lost:** 24 of 61 non-rug bids that a plain limit order would have filled were refunded first (the real cost of a false alarm).
+
+**Guard trips on non-rug pools:** 76.7% of non-rug bids, but most of those bids would never have filled anyway.
 
 **Lead time** (fill minus refund, for caught_early bids that later filled): n=22, median 144.1 min.
 

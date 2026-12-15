@@ -25,7 +25,7 @@ Submission deadline: **Dec 15, 23:59:59 UTC**. The plan is in [PLAN.md](PLAN.md)
 - [x] Anchor hardening: v3 fields, integer-only Rust tests, test 9 (v3) in the program and mirror suites
 - [x] One-command WSL deploy (`scripts/wsl-deploy.sh`) + devnet init and Memos (`scripts/init-devnet.ts`); Solana Playground fallback (`docs/DEPLOY.md`, `scripts/playground-client.ts`)
 - [x] v3 listing snapshots: Dec 12 02:03 and 11:20, Dec 13 14:44 (387 pools), Dec 14 02:30 UTC (383 pools)
-- [x] v3 final collection Dec 14 06:06 UTC (retry after a CoinGecko 500 aborted the 06:05 run; 300 pools, 1,367 calls) and `npm run study`: 11 of 40 rugs refunded before the fill (28%), 85% false refunds, median lead 48 min
+- [x] v3 final collection Dec 14 06:06 UTC (retry after a CoinGecko 500 aborted the 06:05 run; 300 pools, 1,367 calls) and `npm run study`: 11 of 40 rugs refunded before the fill (28%), 14 of 57 good fills lost (guard tripped on 85% of non-rug bids, mostly ones that would never fill), median lead 48 min
 
 ## Build
 - [x] Toolchain installed in WSL (Solana 2.1.0 pinned, Anchor 0.31.1; program built with the 4.1.2 cargo-build-sbf)

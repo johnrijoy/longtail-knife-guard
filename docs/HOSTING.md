@@ -10,28 +10,48 @@ The app is ready to host on Vercel's free tier. Nothing here is live until the s
 | Deploy wallet (upgrade authority) | stays on the builder's machine | **never on the server**: the app refuses it when `VERCEL` is set |
 
 ## One-time steps
-1. **Dedicated faucet key** (needs the user's OK).
-   - Create a new devnet keypair.
-   - From the deploy wallet: move the test-USDC mint authority to it with `spl-token authorize <mint> mint <new key> --url devnet`.
-   - Send it about 1 devnet SOL for the 0.01 SOL drips.
-   - The test-USDC mint is in `deployments/devnet.json`.
-2. **Vercel project.** Import the GitHub repo and set Root Directory to `app`. `app/vercel.json` sets the install command (`cd .. && npm ci`, for the npm workspaces) and the build command.
-3. **Env vars** (Vercel → Settings → Environment Variables, encrypted):
-   - `COINGECKO_API_KEY`
-   - `SOLANA_RPC_URL=https://api.devnet.solana.com`
-   - `KEEPER_KEYPAIR_JSON` (the contents of `keeper/keeper-devnet-keypair.json`)
-   - `FAUCET_KEYPAIR_JSON` (the dedicated key from step 1)
-   - `FAUCET_MIN_SOL=0.2`
-   - `CRON_SECRET` (a long random string)
-4. **Scheduled keeper.** In GitHub → Settings → Secrets and variables → Actions:
-   - add the variable `KEEPER_TICK_URL=https://<app>.vercel.app/api/keeper/tick`
-   - add the secret `CRON_SECRET` (the same value as on Vercel)
+1. **Dedicated faucet key: done (Dec 15).**
+   - New devnet key `2Rq2CZN87hk6tUafgR9SQTAxesawY6fhja59FsfA7NmH`, saved at `keeper/faucet-devnet-keypair.json` (git-ignored).
+   - It now holds the test-USDC mint authority, and the deploy wallet sent it 0.5 devnet SOL in one transaction ([tx](https://explorer.solana.com/tx/3GohNz3xoRos7ifNwzQidzHM9bXv2BF1qgHJQ8phTYX634dx9TNJRJEL9B4b3y7xV51GJtSmritrihR9qtQnmB4h?cluster=devnet)).
+   - The keeper key stays `AR4FSGJfp9bN9AFyKvAaNFDm5yAqhs2N1M1T7Y13D82w`. It's fixed in the on-chain config, and the deploy wallet is not a hot key.
+2. **Vercel project** (you log in yourself; the free Hobby plan is enough):
+   1. Go to vercel.com and choose **Sign Up / Log in → Continue with GitHub**.
+   2. Choose **Add New… → Project**. Under "Import Git Repository", find `longtail-knife-guard` and click **Import**. If it isn't listed, click "Adjust GitHub App Permissions" and allow that repo.
+   3. On "Configure Project":
+      - Set **Root Directory**: click **Edit** and choose `app`. Leave "Include files outside the root directory" **on**, because the app reads `shared/`, `study/results/` and `deployments/`.
+      - Framework is Next.js, detected automatically. Leave the build and install commands as they are: `app/vercel.json` sets them.
+   4. Open **Environment Variables** on the same screen and add each row of the table below, with Environment set to "Production" (all of them is fine too).
+   5. Click **Deploy** and wait for "Congratulations". Copy the URL, e.g. `https://longtail-knife-guard.vercel.app`.
+   6. If the build fails, open **Deployments → the failed one → Build Logs** and send the last 30 lines to the builder chat.
+3. **Env vars** (Vercel → Project → Settings → Environment Variables; they are encrypted):
 
-   `.github/workflows/keeper-tick.yml` then runs every 5 minutes. It does nothing while the variable is unset.
+   | Name | Value |
+   |---|---|
+   | `COINGECKO_API_KEY` | your CoinGecko key (the same as in the local `.env`) |
+   | `COINGECKO_API_BASE` | `https://pro-api.coingecko.com/api/v3` |
+   | `SOLANA_RPC_URL` | `https://api.devnet.solana.com` |
+   | `KEEPER_KEYPAIR_JSON` | the whole contents of `keeper/keeper-devnet-keypair.json` (one line, `[12,34,…]`) |
+   | `FAUCET_KEYPAIR_JSON` | the whole contents of `keeper/faucet-devnet-keypair.json` |
+   | `FAUCET_MIN_SOL` | `0.2` |
+   | `CRON_SECRET` | a long random string (see below) |
+   | `KG_DATA_DIR` | `/tmp/kg-data` (the deploy is read-only except `/tmp`) |
+
+   To copy a key file without showing it on screen, run this in PowerShell from the repo folder, then paste into the Value box:
+   `Get-Content keeper\faucet-devnet-keypair.json -Raw | Set-Clipboard`
+   To make a CRON_SECRET:
+   `-join ((1..48) | % { '{0:x}' -f (Get-Random -Max 16) }) | Set-Clipboard`
+   Keep it in the clipboard (or a password manager) for step 4.
+   After changing env vars, redeploy: **Deployments → ⋯ on the latest → Redeploy**.
+4. **Scheduled keeper.** On GitHub: repo → **Settings → Secrets and variables → Actions**.
+   - **Variables** tab → **New repository variable**: Name `KEEPER_TICK_URL`, Value `https://<your-app>.vercel.app/api/keeper/tick`.
+   - **Secrets** tab → **New repository secret**: Name `CRON_SECRET`, Value the same string as on Vercel.
+
+   `.github/workflows/keeper-tick.yml` then runs every 5 minutes. Until the variable is set, the job is skipped (not failed). To try it at once: **Actions → keeper-tick → Run workflow**.
 5. **Check:**
    - Open the URL and use the faucet: test USDC arrives.
    - Place a small bid, then press "Run keeper": a pass is reported.
    - Run `curl -H "Authorization: Bearer $CRON_SECRET" <url>/api/keeper/tick`: it returns reports. Without the header it returns 401.
+   - Put the URL in the README ("Live demo") and the Earn submission.
 6. **Stop the local keeper** (`npm run keeper:devnet`) once the hosted one runs. Two keepers would race for the same bids. The program rejects the second close, but it wastes fees.
 
 ## Limits built in

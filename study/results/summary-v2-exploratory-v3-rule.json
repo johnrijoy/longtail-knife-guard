@@ -58,6 +58,10 @@
     "knifeGuardRefundedFirst": 22
   },
   "falseRefundRate": 0.7668711656441718,
+  "goodFills": {
+    "wouldFill": 61,
+    "lost": 24
+  },
   "leadSeconds": {
     "n": 22,
     "median": 8647,

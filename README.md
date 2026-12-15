@@ -18,10 +18,12 @@ Knife Guard is an *order type*: one user's bid, guarded on-chain. It is not an a
 ### What the replay study found
 We hash-froze a study protocol before computing anything, then replayed dip bids on real PumpSwap and Meteora DAMM v2 pools ([study/FREEZE.md](study/FREEZE.md), [results](study/results/SUMMARY.md)).
 
-- **The first frozen rule (reserve drop alone):** refunded before the fill in 22 of 53 rugs a plain limit order would have bought into (42%), a median 2.4 h early.
-- **Late in 31 rugs:** the pull and the crash landed within the same minute.
-- **88% false refunds:** it also refunded on 143 of 163 bids where no rug followed. Your money comes back, but the dip is never bought.
-- **Rule v3 (the default now):** a liquidity pull counts only if the price also falls at least 10%. It was frozen on Dec 12 *before* any v3 data existed and is scored only on pools created after the freeze. Results land on Dec 14.
+- **Rule v3 (the app's default, forward test):** a liquidity pull counts only if the price also falls at least 10%. It was frozen on Dec 12 *before* any v3 data existed and scored only on pools created after the freeze (317 bids kept, collected Dec 14).
+  - **Refunded before the fill in 11 of the 40 rugs** a plain limit order would have bought into (28%), a median 48 min early.
+  - **Late in 29 rugs:** in most of them the pull and the price crash landed in the same minute, faster than any poller can act.
+  - **Cost: 14 of 57 good fills lost.** Of the non-rug bids a plain limit order would have filled, the guard refunded 14 first. The guard also trips on many other non-rug pools, but those bids would never have filled anyway, so nothing is lost there.
+- **The first frozen rule (v1/v2, reserve drop alone):** refunded first in 22 of 53 rugs (42%), a median 2.4 h early, and lost 24 of 61 good fills.
+- **What we'd change next (exploratory, not evidence):** waiting 2 minutes after the price touches the bid before filling would have refunded 29 of 40 rugs first, at the cost of 30 of 57 good fills. Untested forward; not shipped.
 
 
 **Status:** deployed and running on Solana devnet (details below). Build history: [docs/PLAN.md](docs/PLAN.md), [docs/DEVLOG.md](docs/DEVLOG.md).

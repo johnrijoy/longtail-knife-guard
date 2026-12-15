@@ -48,3 +48,10 @@
   - Scheduled keeper passes come from GitHub Actions every 5 minutes with a bearer secret, because Vercel Hobby crons run daily only.
   - The UI button stays open but rate-limited.
 
+
+## 2026-12-15: report "good fills lost", not the false-refund rate
+- The false-refund rate (85% on v3) counts every guard trip on a non-rug pool. Most of those bids would never have filled, so the refund cost nothing.
+- The real cost is the good dips the guard gave up: non-rug bids a plain limit order would have filled, refunded first. That's 14 of 57 on v3 (24 of 61 on v2).
+- `summarize()` now reports `goodFills`. The bids and outcomes are unchanged; it's a re-summary of the same frozen results, not a new analysis.
+- v4 (a 2-minute fill wait) is not shipped. Its exploratory numbers are in the README, labelled as such.
+- The dedicated faucet key now holds the test-USDC mint authority. The keeper key is unchanged.
