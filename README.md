@@ -39,9 +39,10 @@ We hash-froze a study protocol before computing anything, then replayed dip bids
 ## Screenshots
 | | |
 |---|---|
-| ![A guarded bid on devnet](docs/screenshots/1-guarded-bid-on-devnet.jpg) | **Place a guarded bid.** A live mainnet pool (BEAT / SOL, priced by CoinGecko), a 20% dip bid escrowed in devnet test USDC, and the refund rule the program enforces. Each bid links to its account and transactions on Solana Explorer. |
-| ![Replay: refunded before the fill](docs/screenshots/2-replay-refunded-before-fill.jpg) | **Spin a real rug.** One of 57 rugs from the frozen study, replayed: CoinGecko `liquidity_events` (orange) trip the guard, which refunds 4.2 h before a plain limit order would have filled. |
-| ![Show the API](docs/screenshots/3-show-the-api.jpg) | **Show the API.** Every CoinGecko call behind a keeper pass, with the sha256 of each response that goes into the on-chain `evidence_hash`. |
+| ![Hero: catch the dip, not the knife](docs/screenshots/1-hero.jpg) | **Catch the dip, not the knife.** One line on what it is, a live guard-status board, and the four steps: wallet, live pool, guard, bids. |
+| ![A guarded bid on devnet](docs/screenshots/2-bid-timeline.jpg) | **A guarded bid on devnet.** A 25 test-USDC bid on a live mainnet pool (priced by CoinGecko), shown as a timeline: placed → guarding → fill or refund. Every keeper decision carries an evidence hash. |
+| ![Replay: the forward-test numbers](docs/screenshots/3-replay-results.jpg) | **Would the guard have saved you?** The frozen v3 forward test: 11 of 40 rugs refunded before a plain limit order would have bought in, at a cost of 14 of 57 good fills. |
+| ![Spin a real rug](docs/screenshots/4-spin-a-rug.jpg) | **Spin a real rug.** A rug from the study, replayed: CoinGecko `liquidity_events` (orange) trip the guard before a plain limit order would have filled. |
 
 ## How CoinGecko API is used
 All calls run server-side (the API key never reaches the browser). The app's "Show the API" toggle lists every call made, with a hash of each response.

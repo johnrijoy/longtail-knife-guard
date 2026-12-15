@@ -48,17 +48,17 @@ export default function PoolLookup({ onPool }: { onPool: (p: PoolInfo | null) =>
   const s = info?.signals;
   return (
     <div className="card">
-      <h2>1. Pick a pool</h2>
+      <h2><span className="n">02</span>Pick a live pool</h2>
       <div className="row">
-        <input placeholder="Solana pool address (PumpSwap or Meteora DAMM v2)" value={address} onChange={(e) => setAddress(e.target.value)} />
-        <button onClick={() => lookup()} disabled={loading || !address}>{loading ? "Loading…" : "Check pool"}</button>
+        <input placeholder="Pool address (PumpSwap / Meteora DAMM v2)" value={address} onChange={(e) => setAddress(e.target.value)} />
+        <button onClick={() => lookup()} disabled={loading || !address}>{loading ? "…" : "Check"}</button>
       </div>
-      <button className="link" onClick={findPools}>Suggest live pools</button>
+      <button className="link" onClick={findPools}>⚡ Suggest live pools</button>
       {suggest.length > 0 && (
         <div className="chips">
           {suggest.map((p) => (
             <button key={p.address} className="chip" onClick={() => { setAddress(p.address); lookup(p.address); }}>
-              {p.name} <span className="muted">{p.dex} · {usd(p.reserveUsd)}</span>
+              {p.name} <span className="muted">{usd(p.reserveUsd)}</span>
             </button>
           ))}
         </div>
@@ -66,15 +66,15 @@ export default function PoolLookup({ onPool }: { onPool: (p: PoolInfo | null) =>
       {err && <p className="warn">{err}</p>}
       {info && s && (
         <div className="pool">
-          <div><b>{info.pool.name}</b> <span className="muted">({info.pool.dex})</span>{!info.guardable && <span className="badge tripped">not guardable</span>}</div>
-          <div className="grid3">
-            <div><span className="muted small">Price</span><br />{usd(info.pool.priceUsd)}</div>
-            <div><span className="muted small">Reserve</span><br />{usd(info.pool.reserveUsd)}</div>
-            <div><span className="muted small">Liquidity removed, last hour</span><br />{usd(s.removesLastHourUsd)}</div>
+          <div><span className="name">{info.pool.name}</span> <span className="badge">{info.pool.dex}</span>{!info.guardable && <span className="badge tripped">not guardable</span>}</div>
+          <div className="kv">
+            <div><div className="k">Price</div><div className="v">{usd(info.pool.priceUsd)}</div></div>
+            <div><div className="k">Reserve</div><div className="v">{usd(info.pool.reserveUsd)}</div></div>
+            <div><div className="k">Pulled, 1 h</div><div className="v" style={{ color: s.removesLastHourUsd > 0 ? "var(--knife)" : undefined }}>{usd(s.removesLastHourUsd)}</div></div>
           </div>
-          <div className="small muted">
-            {info.eventCount} liquidity events from CoinGecko (often few: the data is sparse).
-            {s.lastRemove && ` Last removal: ${usd(s.lastRemove.usd)} at ${new Date(s.lastRemove.ts * 1000).toUTCString()}.`}
+          <div className="small muted" style={{ marginTop: 8 }}>
+            {info.eventCount} liquidity events · CoinGecko
+            {s.lastRemove && ` · last pull ${usd(s.lastRemove.usd)}, ${new Date(s.lastRemove.ts * 1000).toISOString().slice(0, 16).replace("T", " ")} UTC`}
           </div>
         </div>
       )}

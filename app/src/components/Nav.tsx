@@ -7,10 +7,10 @@ export default function Nav() {
   const path = usePathname();
   return (
     <header className="nav">
-      <Link href="/" className="brand">🔪🛡️ Knife Guard</Link>
+      <Link href="/" className="brand">🔪🛡️ Knife Guard <span className="net">DEVNET</span></Link>
       <nav>
-        <Link href="/" className={path === "/" ? "active" : ""}>Place a guarded bid</Link>
-        <Link href="/replay" className={path === "/replay" ? "active" : ""}>Replay: real rugs</Link>
+        <Link href="/" className={path === "/" ? "active" : ""}>Bid</Link>
+        <Link href="/replay" className={path === "/replay" ? "active" : ""}>Replay</Link>
       </nav>
       <ApiToggle />
     </header>

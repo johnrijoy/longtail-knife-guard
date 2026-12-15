@@ -131,63 +131,77 @@ export default function Trade() {
   const num = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: Number(e.target.value) });
   const escrowed = bids.filter((b) => b.status === "open").reduce((s, b) => s + b.usdcAmount, 0);
 
+  const open = bids.filter((b) => b.status === "open");
+  const level = open.some((b) => b.lastCheck?.level === "tripped") ? "tripped" : open.some((b) => b.lastCheck?.level === "watch") ? "watch" : open.length ? "ok" : "idle";
+  const LEVEL_TEXT: Record<string, string> = { ok: "GUARD OK", watch: "WATCHING", tripped: "TRIPPED", idle: "NO BIDS" };
+  const refundedN = bids.filter((b) => b.status === "refunded").length;
+
   return (
     <>
-      <div className="card">
-        <h2>0. Devnet wallet</h2>
-        <div className="row center">
-          <div className="grow">
-            {owner ? (
-              <a href={explorer("address", owner)} target="_blank" rel="noreferrer">
-                <code>{owner}</code>
-              </a>
-            ) : (
-              <code>…</code>
-            )}
-            <div className="small muted">
-              Test USDC: <b>{(usdcMicro / 1e6).toFixed(2)}</b> available · {(escrowed / 1e6).toFixed(2)} in escrow · {sol.toFixed(4)} devnet SOL
-            </div>
+      <div className="board">
+        <div className={`guardstat ${level}`}>
+          <span className="dot" />
+          <div>
+            <div className="k">Guard status</div>
+            <div className="v">{LEVEL_TEXT[level]}</div>
           </div>
-          <button onClick={getFaucet} disabled={busy || !owner}>Get 100 test USDC</button>
         </div>
-        <p className="small muted">
-          A burner wallet made in this browser for Solana devnet. Test USDC and devnet SOL have no value. Your browser signs every bid and cancel;
-          the server builds the transactions but never holds this key.
-        </p>
+        <div><div className="k">Open bids</div><div className="v">{open.length}</div></div>
+        <div><div className="k">In escrow</div><div className="v">{(escrowed / 1e6).toFixed(0)} <span className="small muted">USDC</span></div></div>
+        <div><div className="k">Refunded</div><div className="v">{refundedN}</div></div>
       </div>
 
-      <PoolLookup onPool={setPool} />
+      <div className="steps">
+        <div className="card">
+          <h2><span className="n">01</span>Wallet</h2>
+          <div className="bal">{(usdcMicro / 1e6).toFixed(2)} <small>test USDC</small></div>
+          <div className="small muted mono">{sol.toFixed(4)} devnet SOL</div>
+          <div className="row center wrap" style={{ marginTop: 12 }}>
+            <div className="grow wallet-line">
+              {owner ? <a href={explorer("address", owner)} target="_blank" rel="noreferrer">{short(owner)}</a> : "…"}
+              <span className="small muted"> · burner wallet</span>
+            </div>
+            <button onClick={getFaucet} disabled={busy || !owner}>Get 100 test USDC</button>
+          </div>
+        </div>
+        <PoolLookup onPool={setPool} />
+      </div>
 
       {pool && (
         <div className="card">
-          <h2>2. Set the guard and place</h2>
+          <h2><span className="n">03</span>Set the guard</h2>
           <div className="grid5">
-            <label>Amount (test USDC)<input type="number" min={1} value={form.usdc} onChange={num("usdc")} /></label>
-            <label>Buy the dip at (% below now)<input type="number" min={1} max={90} value={form.discountPct} onChange={num("discountPct")} /></label>
-            <label>Refund if reserve falls by (%)<input type="number" min={1} max={99} value={form.maxDropPct} onChange={num("maxDropPct")} /></label>
-            <label>…and the price falls by (%)<input type="number" min={0} max={90} value={form.minPriceDropPct} onChange={num("minPriceDropPct")} /></label>
-            <label>…or reserve below (USD)<input type="number" min={0} value={form.floorUsd} onChange={num("floorUsd")} /></label>
+            <label>Amount (USDC)<input type="number" min={1} value={form.usdc} onChange={num("usdc")} /></label>
+            <label>Dip (% below)<input type="number" min={1} max={90} value={form.discountPct} onChange={num("discountPct")} /></label>
+            <label>Reserve drop (%)<input type="number" min={1} max={99} value={form.maxDropPct} onChange={num("maxDropPct")} /></label>
+            <label>+ price drop (%)<input type="number" min={0} max={90} value={form.minPriceDropPct} onChange={num("minPriceDropPct")} /></label>
+            <label>Floor (USD)<input type="number" min={0} value={form.floorUsd} onChange={num("floorUsd")} /></label>
           </div>
-          <p className="small">
-            Fills at <b>{usd(bidPrice)}</b> or lower. The keeper refunds you first if the reserve drops below <b>{usd(tripReserve)}</b>
-            {form.minPriceDropPct > 0 ? <> while the price is below <b>{usd(tripPrice)}</b></> : null}, or if the reserve falls under <b>{usd(form.floorUsd)}</b>.
-            The program re-checks this rule itself, and a refund can only go back to you.
-          </p>
-          <div className="row center">
-            <button onClick={place} disabled={busy || !pool.guardable || usdcMicro < form.usdc * 1e6}>Place guarded bid</button>
+          <div className="rule">
+            <div className="fill"><div className="k">Fills at or below</div><div className="v">{usd(bidPrice)}</div></div>
+            <div className="refund">
+              <div className="k">Refund if reserve &lt;</div>
+              <div className="v">{usd(tripReserve)}</div>
+              {form.minPriceDropPct > 0 && <div className="small muted mono">and price &lt; {usd(tripPrice)}</div>}
+            </div>
+            <div className="floor"><div className="k">…or reserve &lt;</div><div className="v">{usd(form.floorUsd)}</div></div>
+          </div>
+          <div className="row center wrap">
+            <button className="big" onClick={place} disabled={busy || !pool.guardable || usdcMicro < form.usdc * 1e6}>🛡️ Place guarded bid</button>
             <span className="small muted">
-              {usdcMicro < form.usdc * 1e6 ? "Get test USDC first (step 0). " : ""}
-              {form.minPriceDropPct > 0 ? "Rule v3 (default): a liquidity pull counts only if the price falls too." : "First frozen rule: reserve drop alone (lost 24 of 61 good fills in the study)."}{" "}
+              {usdcMicro < form.usdc * 1e6 ? "Get test USDC first. " : ""}
+              {form.minPriceDropPct > 0 ? "Rule v3 (default)." : "First frozen rule (lost 24 of 61 good fills in the study)."}{" "}
               <button className="link" onClick={() => setForm({ ...form, minPriceDropPct: form.minPriceDropPct > 0 ? 0 : 10 })}>
                 {form.minPriceDropPct > 0 ? "use the first frozen rule" : "back to v3"}
               </button>
             </span>
           </div>
+          <p className="small muted">The program stores this rule and re-checks it before any refund or fill. A refund can only go back to you.</p>
         </div>
       )}
 
       {msg && (
-        <p className={msg.ok ? "ok" : "warn"}>
+        <p className={`toast ${msg.ok ? "ok" : "warn"}`}>
           {msg.text}{" "}
           {msg.tx && (
             <a href={explorer("tx", msg.tx)} target="_blank" rel="noreferrer">
@@ -198,45 +212,47 @@ export default function Trade() {
       )}
 
       <div className="card">
-        <div className="row center">
-          <h2 className="grow">3. Your bids (on-chain)</h2>
-          <label className="toggle small"><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> keeper every 60 s</label>
+        <div className="row center wrap">
+          <h2 className="grow" style={{ margin: 0 }}><span className="n">04</span>Your bids · on-chain</h2>
+          <label className="toggle"><input type="checkbox" checked={auto} onChange={(e) => setAuto(e.target.checked)} /> auto 60 s</label>
           <button onClick={runKeeper} disabled={busy}>Run keeper now</button>
         </div>
         {bids.length === 0 && <p className="muted">No bids yet.</p>}
-        {bids.map((b) => (
-          <div key={b.account} className="bid">
-            <div className="row center">
-              <div className="grow">
-                <b>#{b.id} {b.poolName ?? short(b.pool)}</b> <span className={`badge ${b.status}`}>{b.status}</span>
-                <span className="badge">{(b.minPriceDropBps ?? 0) > 0 ? "rule v3" : "first frozen rule"}</span>
-                {b.status === "open" && b.lastCheck && <span className={`badge ${b.lastCheck.level}`}>guard: {b.lastCheck.level}</span>}{" "}
-                <a className="small" href={explorer("address", b.account)} target="_blank" rel="noreferrer">bid account</a>
+        {bids.map((b) => {
+          const closed = b.status !== "open";
+          const lvl = b.lastCheck?.level ?? "ok";
+          const closeTx = closed && b.txs.length > 1 ? b.txs[b.txs.length - 1] : null;
+          return (
+            <div key={b.account} className="bid">
+              <div className="row center">
+                <div className="grow">
+                  <span className="title">#{b.id} {b.poolName ?? short(b.pool)}</span> <span className={`badge ${b.status}`}>{b.status}</span>
+                  <span className="badge">{(b.minPriceDropBps ?? 0) > 0 ? "rule v3" : "first frozen rule"}</span>
+                </div>
+                {b.status === "open" && (
+                  <button className="ghost" onClick={() => signAndSend({ action: "cancel", bid: b.account }, `Cancel bid #${b.id}`, () => `Bid ${b.id} cancelled; test USDC returned.`)} disabled={busy}>
+                    Cancel
+                  </button>
+                )}
               </div>
-              {b.status === "open" && (
-                <button className="ghost" onClick={() => signAndSend({ action: "cancel", bid: b.account }, `Cancel bid #${b.id}`, () => `Bid ${b.id} cancelled; test USDC returned.`)} disabled={busy}>
-                  Cancel
-                </button>
-              )}
-            </div>
-            <div className="small">
-              {(b.usdcAmount / 1e6).toFixed(2)} USDC at {usd(b.bidPriceUsd)} (price at placement {usd(b.priceAtPlaceUsd)}) · reserve at placement {usd(b.reserveAtPlaceUsd)} ·
-              refund if reserve &lt; {usd((b.reserveAtPlaceUsd * (10_000 - b.maxDropBps)) / 10_000)}
-              {(b.minPriceDropBps ?? 0) > 0 && <> and price &lt; {usd((b.priceAtPlaceUsd * (10_000 - (b.minPriceDropBps ?? 0))) / 10_000)}</>}, or reserve &lt; {usd(b.floorReserveUsd)}
-            </div>
-            {b.lastCheck && (
-              <div className="small muted">
-                Last keeper check {new Date(b.lastCheck.at * 1000).toLocaleTimeString()}: price {usd(b.lastCheck.priceUsd)}, reserve {usd(b.lastCheck.reserveUsd)}
-                {b.lastCheck.reasons.length > 0 && ` · ${b.lastCheck.reasons.join("; ")}`}
+              <div className="timeline">
+                <div className="st done"><span className="d" />placed<br />{(b.usdcAmount / 1e6).toFixed(0)} USDC</div>
+                <div className={`bar ${b.lastCheck || closed ? "done" : ""}`} />
+                <div className={`st ${b.status === "open" ? `live ${lvl}` : "done"}`}><span className="d" />guarding<br />{b.lastCheck ? `guard ${lvl}` : "waiting"}</div>
+                <div className={`bar ${closed ? "done" : ""}`} />
+                <div className={`st ${b.status === "refunded" ? "refund done" : b.status === "filled" ? "fill done" : ""}`}><span className="d" />{b.status === "refunded" ? "refunded" : b.status === "filled" ? "filled" : b.status === "cancelled" ? "cancelled" : "fill / refund"}<br />{b.status === "open" ? `at ${usd(b.bidPriceUsd)}` : closeTx ? <a href={explorer("tx", closeTx.sig)} target="_blank" rel="noreferrer">{short(closeTx.sig)}</a> : ""}</div>
               </div>
-            )}
-            {b.status === "filled" && b.fillPriceUsd !== undefined && <div className="small">Filled at {usd(b.fillPriceUsd)} (devnet: recorded at the attested price, not swapped).</div>}
-            {b.txs.length > 0 && (
+              <div className="small muted mono">
+                bid {usd(b.bidPriceUsd)} · refund if reserve &lt; {usd((b.reserveAtPlaceUsd * (10_000 - b.maxDropBps)) / 10_000)}
+                {(b.minPriceDropBps ?? 0) > 0 && <> &amp; price &lt; {usd((b.priceAtPlaceUsd * (10_000 - (b.minPriceDropBps ?? 0))) / 10_000)}</>} · floor {usd(b.floorReserveUsd)}
+                {b.lastCheck && <> · last check {new Date(b.lastCheck.at * 1000).toISOString().slice(11, 19)} UTC: {usd(b.lastCheck.priceUsd)}, reserve {usd(b.lastCheck.reserveUsd)}</>}
+              </div>
+              {b.status === "filled" && b.fillPriceUsd !== undefined && <div className="small">Filled at {usd(b.fillPriceUsd)} (devnet: recorded at the attested price, not swapped).</div>}
               <div className="small muted">
-                Transactions:{" "}
+                <a href={explorer("address", b.account)} target="_blank" rel="noreferrer">bid account</a>
                 {b.txs.map((t, i) => (
                   <span key={t.sig}>
-                    {i > 0 && " · "}
+                    {" · "}
                     <a href={explorer("tx", t.sig)} target="_blank" rel="noreferrer">
                       {i === 0 ? "place" : i === b.txs.length - 1 && b.status !== "open" ? CLOSE_LABEL[b.status] : "tx"} {short(t.sig)}
                     </a>
@@ -244,14 +260,14 @@ export default function Trade() {
                   </span>
                 ))}
               </div>
-            )}
-          </div>
-        ))}
+            </div>
+          );
+        })}
       </div>
 
       {reports.length > 0 && (
         <div className="card">
-          <b>Last keeper pass</b>
+          <h2>Last keeper pass</h2>
           <pre>
             {reports
               .map((r) => `${short(r.bid)} ${r.action.toUpperCase()}  ${r.reason}${r.tx ? `\n   tx ${explorer("tx", r.tx)}` : ""}${r.evidenceHash ? `\n   evidence ${r.evidenceHash.slice(0, 16)}…` : ""}`)

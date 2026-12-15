@@ -41,7 +41,7 @@ export function ApiPanel() {
   if (!show) return null;
   return (
     <div className="card api">
-      <b>CoinGecko API calls behind this screen</b>
+      <h2>CoinGecko API calls behind this screen</h2>
       <p className="muted small">Made on the server with the Analyst key (never sent to your browser). Base: pro-api.coingecko.com/api/v3</p>
       {entries.length === 0 && <p className="muted">No calls yet. Look up a pool or run the keeper.</p>}
       {entries.map((e, i) => (

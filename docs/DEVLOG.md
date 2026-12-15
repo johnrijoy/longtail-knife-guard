@@ -147,3 +147,14 @@
   - The user deploys on Vercel and sets `KEEPER_TICK_URL` and `CRON_SECRET` on GitHub.
   - Stop the local keeper once the hosted one runs.
   - Record the video at about 19:00 UTC, then submit.
+
+## 2026-12-15: UI redesign (trading terminal)
+- **Done:**
+  - New look: dark steel with a red knife and a green shield; mono numbers.
+  - Hero "Catch the dip. Not the knife." with an animated signature chart (price falls toward the bid, shield refunds first).
+  - A guard-status board and numbered step panels.
+  - The guard rule shown as three cards (fill / refund / floor), and each bid as a placed → guarding → fill/refund timeline.
+  - Replay leads with the three v3 numbers; the full tables and honest limits sit in a drawer.
+  - About half the words. No logic, API, program or study changes; honesty labels kept (DEVNET chip, pills, footer).
+  - Checks: tests 29 + 3, `next build`, no console errors at 1280 px and 375 px. Four new README screenshots.
+- **Next:** re-cut the demo video from the new screens.

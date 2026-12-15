@@ -48,17 +48,38 @@ export default function Replay() {
   if (!data.v2) return <div className="card">No study results yet. Run <code>npm run collect -w study</code> then <code>npm run study</code>.</div>;
   const s = data.v2;
 
+  const v = data.v3;
   return (
     <>
+      {v && (
+        <div className="headline">
+          <div className="save">
+            <div className="big">{v.baseline.knifeGuardRefundedFirst}<small> / {v.baseline.plainLimitWouldFillIntoRug}</small></div>
+            <div className="lbl">rugs refunded <b>before</b> a plain limit order would have bought in</div>
+          </div>
+          <div className="cost">
+            <div className="big">{v.goodFills ? v.goodFills.lost : "?"}<small> / {v.goodFills ? v.goodFills.wouldFill : "?"}</small></div>
+            <div className="lbl">good fills lost: healthy dips refunded first (the cost)</div>
+          </div>
+          <div>
+            <div className="big">{v.leadSeconds.median === null ? "n/a" : fmtDur(v.leadSeconds.median)}</div>
+            <div className="lbl">median head start before the fill</div>
+          </div>
+        </div>
+      )}
+      {v && <p className="small muted">Rule v3, forward test: frozen in a devnet Memo before its data existed; scored only on pools created after the freeze ({v.kept} bids). Most late catches: pull and crash in the same minute.</p>}
+
       <div className="card">
         <div className="row center">
           <h2 className="grow">Spin a real rug</h2>
-          <button onClick={doSpin} disabled={!data.rugCount}>🎰 Spin ({data.rugCount} rugs)</button>
+          <button className="big" onClick={doSpin} disabled={!data.rugCount}>🎰 Spin ({data.rugCount} rugs)</button>
         </div>
-        {!spin && <p className="muted">Picks a random rug from the study sample and replays a 20%-dip bid placed on it.</p>}
+        {!spin && <p className="muted">A random rug from the study, with a 20% dip bid placed on it.</p>}
         {spin && <RugChart s={spin} />}
       </div>
 
+      <details className="how">
+        <summary>Full results · first frozen rule · honest limits</summary>
       <div className={`card ${data.v3 ? "" : "pending"}`}>
         <h2>Rule v3 (the app&apos;s default): forward test</h2>
         {data.v3 ? (
@@ -124,6 +145,7 @@ export default function Replay() {
           <li>Devnet: fills are recorded at the attested price, not swapped. Test USDC only.</li>
         </ul>
       </div>
+      </details>
     </>
   );
 }
@@ -197,7 +219,7 @@ function RugChart({ s }: { s: Spin }) {
       <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="Price path around the rug">
         <line x1={P} x2={W - P} y1={y(s.bidPrice)} y2={y(s.bidPrice)} stroke="#9aa0a6" strokeDasharray="2 4" />
         <text x={W - P - 110} y={y(s.bidPrice) - 4} fill="#9aa0a6" fontSize={11}>bid {usd(s.bidPrice)}</text>
-        <path d={path} fill="none" stroke="#e8eaed" strokeWidth={1.5} />
+        <path d={path} fill="none" stroke="#e6edf3" strokeWidth={2} />
         {s.events.filter((e) => e.kind === "remove").map((e, i) => (
           <rect key={i} x={x(e.ts) - 1.5} y={H - P + 4} width={3} height={8} fill="#ff9f43"><title>remove {usd(e.usd)}</title></rect>
         ))}
@@ -206,9 +228,9 @@ function RugChart({ s }: { s: Spin }) {
         {marker(s.fillTime, "#ff6b5b", "plain limit fills", 2)}
         <text x={P} y={H - 6} fill="#9aa0a6" fontSize={10}>{new Date(t0 * 1000).toUTCString().slice(5, 22)} UTC</text>
         <text x={W - P - 120} y={H - 6} fill="#9aa0a6" fontSize={10}>{new Date(t1 * 1000).toUTCString().slice(5, 22)} UTC</text>
-        <text x={P} y={H - P + 22} fill="#ff9f43" fontSize={10}>▮ liquidity removals (CoinGecko liquidity_events)</text>
+        <text x={W / 2 - 120} y={H - 6} fill="#ff9f43" fontSize={10}>▮ liquidity removals (CoinGecko liquidity_events)</text>
       </svg>
-      <p className={s.outcome === "caught_early" ? "ok" : "warn"}>{verdict}</p>
+      <p className={`verdict ${s.outcome === "caught_early" ? "ok" : "warn"}`}>{s.outcome === "caught_early" ? "🛡️ " : "🔪 "}{verdict}</p>
       <p className="small muted">Price: CoinGecko 1-minute OHLCV (log scale). Reserve at placement {usd(s.reserveAtPlace)}. Bid 20% below {usd(s.refPrice)}.</p>
     </div>
   );
